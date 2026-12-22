@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from pipeline.store import RATE, ROOT, decode, write
+from pipeline.store import RATE, ROOT, decode, workers, write
 from titra.text import clean
 
 RAW = ROOT / 'data/raw'
@@ -121,7 +121,7 @@ def parliament(pool, names=('sq_al', 'sq_xk')):
 
 
 if __name__ == '__main__':
-    with ProcessPoolExecutor(3) as pool:
+    with ProcessPoolExecutor(workers()) as pool:
         for what in sys.argv[1:]:
             name, _, arg = what.partition(':')
             {'cv': cv, 'gheg': gheg, 'parliament': parliament, 'yodas': yodas, 'commons': commons, 'noise': noise}[name](pool, *([arg.split(',')] if arg else []))

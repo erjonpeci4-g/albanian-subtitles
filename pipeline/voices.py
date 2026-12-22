@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pipeline.store import CLIPS, RATE, ROOT, audio, load
+from pipeline.store import CLIPS, RATE, ROOT, audio, load, workers
 
 _net = None
 
@@ -39,7 +39,7 @@ def voices(name, pool=None):
     rows = load(name)
     if path.exists() and len(v := np.load(path)) == len(rows):
         return v
-    own = pool or ProcessPoolExecutor(3)
+    own = pool or ProcessPoolExecutor(workers())
     v = np.stack(list(own.map(_one, rows, chunksize=32))).astype('float32')
     np.save(path, v)
     print(f'{name}: {len(v)} voices', flush=True)
@@ -47,6 +47,6 @@ def voices(name, pool=None):
 
 
 if __name__ == '__main__':
-    with ProcessPoolExecutor(3) as pool:
+    with ProcessPoolExecutor(workers()) as pool:
         for name in sys.argv[1:]:
             voices(Path(name).stem, pool)

@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 CLIPS = ROOT / 'data/clips'
 
 
+def workers(most=3):
+    """How many processes to use. One while the Front Desk project measures speed: its models run on the processor."""
+    user = ROOT.parent / 'gpu-user.txt'
+    return 1 if user.exists() and user.read_text(errors='ignore').startswith('front-desk') else most
+
+
 def write(name, clips):
     """clips: iterable of (int16 audio, dict). Adds start and samples to each dict."""
     CLIPS.mkdir(parents=True, exist_ok=True)
