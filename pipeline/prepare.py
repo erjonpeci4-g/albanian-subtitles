@@ -1,5 +1,5 @@
 """Turns each downloaded source into clips with text. python -m pipeline.prepare cv gheg yodas parliament"""
-import csv, io, json, re, sys, tarfile
+import collections, csv, io, json, re, sys, tarfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -69,23 +69,28 @@ def yodas(pool, shards):
 
 
 def parliament(pool, names=('sq_al', 'sq_xk')):
-    keep = ['human_transcript', 'asr_transcript', 'cer', 'snr', 'dnsmos_ovr', 'duration', 'source_url', 'source_start_s', 'source_end_s', 'session_date']
+    keep = ['human_transcript', 'asr_transcript', 'cer', 'snr', 'dnsmos_ovr', 'duration', 'source', 'source_url', 'source_start_s', 'source_end_s', 'session_date']
+    left_out = collections.Counter()
     for name in names:
         for part in ('test', 'train'):
             def items():
                 for f in sorted((RAW / f'parliament/data/{name}').glob(f'{part}-*.parquet')):
                     batch = []
                     for r in pq.read_table(f, columns=['audio', *keep]).to_pylist():
+                        if 'parl' not in r['source'].lower() and 'assembly' not in r['source'].lower() and 'kuvend' not in r['source'].lower():
+                            left_out[r['source']] += r['duration'] / 3600  # audiobooks of translated novels: rights unclear
+                            continue
                         batch.append((r['audio']['bytes'], {
                             'text': clean(r['human_transcript']), 'asr': clean(r['asr_transcript'] or ''), 'cer': r['cer'], 'snr': r['snr'],
                             'mos': r['dnsmos_ovr'], 'group': f'{name}-{r["session_date"]}', 'recording': re.sub(r'.*/', '', r['source_url'] or ''),
                             'from': r['source_start_s'], 'to': r['source_end_s'], 'published': part, 'shard': f.stem, 'source': name}))
                     yield from decoded(pool, batch)
             write(f'{name}-{part}', items())
+    print('left out, hours:', dict(left_out), flush=True)
 
 
 if __name__ == '__main__':
-    with ProcessPoolExecutor(6) as pool:
+    with ProcessPoolExecutor(3) as pool:
         for what in sys.argv[1:]:
             name, _, arg = what.partition(':')
             {'cv': cv, 'gheg': gheg, 'parliament': parliament, 'yodas': yodas}[name](pool, *([arg.split(',')] if arg else []))

@@ -91,8 +91,10 @@ class Titra:
     def __init__(self, folder, device='auto', compute=None, options=None, threads=0):
         import ctranslate2, tokenizers
         from faster_whisper.feature_extractor import FeatureExtractor
+        from titra.gpu import prepare
+        card = prepare()
         if device == 'auto':
-            device = 'cuda' if ctranslate2.get_cuda_device_count() else 'cpu'
+            device = 'cuda' if card else 'cpu'
         self.device, self.compute = device, compute or ('int8_float16' if device == 'cuda' else 'int8')
         self.o, self.ct2 = options or Options(), ctranslate2
         self.model = ctranslate2.models.Whisper(str(folder), device=device, compute_type=self.compute, intra_threads=threads)

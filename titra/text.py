@@ -13,7 +13,7 @@ import re, unicodedata
 ONES = ['zero', 'një', 'dy', 'tre', 'katër', 'pesë', 'gjashtë', 'shtatë', 'tetë', 'nëntë', 'dhjetë']
 TENS = {2: 'njëzet', 3: 'tridhjetë', 4: 'dyzet', 5: 'pesëdhjetë', 6: 'gjashtëdhjetë', 7: 'shtatëdhjetë', 8: 'tetëdhjetë', 9: 'nëntëdhjetë'}
 ORDINALS = {1: 'parë', 2: 'dytë', 3: 'tretë', 4: 'katërt', 5: 'pestë', 6: 'gjashtë', 7: 'shtatë', 8: 'tetë', 9: 'nëntë', 10: 'dhjetë'}
-LOOKALIKE = str.maketrans({'ё': 'ë', 'Ё': 'Ë', 'є': 'e', 'ĕ': 'ë', 'ē': 'ë', 'ć': 'ç', 'č': 'ç', 'ҫ': 'ç', '’': "'", '‘': "'", '`': "'", '´': "'", 'ʼ': "'", '′': "'"})
+LOOKALIKE = str.maketrans({'ė': 'ë', 'Ė': 'Ë', 'ё': 'ë', 'Ё': 'Ë', 'є': 'e', 'ĕ': 'ë', 'ē': 'ë', 'ć': 'ç', 'č': 'ç', 'ҫ': 'ç', '’': "'", '‘': "'", '`': "'", '´': "'", 'ʼ': "'", '′': "'"})
 TAG = re.compile(r'<[^>]{1,30}>|\[[^\]]{1,40}\]|\([^)]{1,40}\)')
 NUMBER = re.compile(r"\d{1,3}(?:[.,]\d{3})+(?!\d)|\d+")
 

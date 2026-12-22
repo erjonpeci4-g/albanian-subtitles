@@ -15,6 +15,8 @@ from pipeline.store import RATE, ROOT, audio, load, save
 def transcriber(folder, compute='float16', device='cuda'):
     import ctranslate2, tokenizers
     from faster_whisper.feature_extractor import FeatureExtractor
+    from titra.gpu import prepare
+    prepare()
     folder = Path(folder)
     model = ctranslate2.models.Whisper(str(folder), device=device, compute_type=compute)
     tok = tokenizers.Tokenizer.from_file(str(folder / 'tokenizer.json'))
