@@ -1,5 +1,6 @@
 """Chooses development, test and training clips, and says why every other clip was left out.
 
+python -m pipeline.select videos     whole videos for development and testing
 python -m pipeline.select tests      fixes the development and test sets (done once, before any training)
 python -m pipeline.select train      cleans, filters and packs the training set, away from those sets
 
@@ -10,8 +11,8 @@ import collections, hashlib, json, random, re, sys
 
 import numpy as np
 
-from pipeline.store import CLIPS, RATE, ROOT, load, save
-from pipeline.voices import voices
+from pipeline.store import CLIPS, RATE, ROOT, audio, load, save
+from pipeline.voices import fingerprint, voices
 from titra.text import distance, normalise
 
 SETS = ROOT / 'data/sets'
@@ -94,6 +95,40 @@ def tests():
     (ROOT / 'evals/sets.json').write_text(json.dumps({'sets': marks, 'held out sittings': sorted(done)}, indent=1))
 
 
+# YouTube videos with subtitles by the uploader. Read one by one before any scoring; the names are mine, the published ids are scrambled.
+VIDEOS = {'dev': {'9db89090': 'Culture evening', '6de8c034': 'Political commentary'},
+          'test': {'165731b8': 'Speech in parliament on road contracts', '906a7f56': 'Council debate, North Macedonia', 'd4a9de57': 'Student discussion, North Macedonia',
+                   '0f51a2cc': 'Essay on emigration', '97183857': 'Health advice', '639dac8a': 'Municipal service', '69134f7c': 'Property tax', 'f6d86a9b': 'Rabies clinic',
+                   'ee90a136': 'Land ownership'}}
+
+
+def videos():
+    rows = load('yodas-0001') + load('yodas-0002') + load('commons')
+    for what, names in VIDEOS.items():
+        chosen = [dict(r, title=t) for k, t in names.items() for r in rows if r['video'].startswith(k)]
+        assert len(chosen) == len(names)
+        if what == 'test':
+            chosen += [dict(r, title='Testimony, Wikimedia Commons') for r in rows if r['video'] == 'kujto-hyrie']
+        for r in chosen:
+            r['segments'] = [s for s in r['segments'] if s[2] and not re.fullmatch(r'\[.*\]|\(.*\)', s[2])]
+        save(SETS / f'{what}-video.jsonl', chosen)
+        print(what, 'video', len(chosen), 'videos', round(sum(r['samples'] for r in chosen) / RATE / 60), 'min')
+
+
+def video_voices():
+    """A fingerprint every 6 s of each test video, so that its speakers can be kept out of training too."""
+    path = SETS / 'test-video.voices.npy'
+    if not path.exists():
+        out = []
+        for r in load(SETS / 'test-video.jsonl'):
+            x = audio(r)
+            for a, b, _ in r['segments']:
+                if b - a >= 1.5:
+                    out.append(fingerprint(x[int(a * RATE):int(b * RATE)]))
+        np.save(path, np.stack(out).astype('float32'))
+    return np.load(path)
+
+
 def runs(text):
     w = normalise(text).split()
     return {' '.join(w[i:i + RUN]) for i in range(len(w) - RUN + 1)} or {' '.join(w)}
@@ -111,7 +146,7 @@ def held_out():
                 texts |= runs(t)
         if f.stem.startswith('test') and 'segments' not in rows[0]:
             prints.append(np.stack([voices(r['file'])[int(r['id'].rsplit('-', 1)[1])] for r in rows]))
-    return texts, np.concatenate(prints)
+    return texts, np.concatenate([*prints, video_voices()])
 
 
 def pack(rows, rnd, longest=28.):
@@ -192,4 +227,4 @@ def train():
 
 
 if __name__ == '__main__':
-    {'tests': tests, 'train': train}[sys.argv[1]]()
+    {'tests': tests, 'videos': videos, 'train': train}[sys.argv[1]]()

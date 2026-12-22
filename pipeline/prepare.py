@@ -68,6 +68,37 @@ def yodas(pool, shards):
         write(f'yodas-{shard}', decoded(pool, items))
 
 
+def srt_segments(text):
+    """[[start, end, text]] from an .srt file"""
+    out, at = [], lambda t: sum(float(x) * k for x, k in zip(t.replace(',', '.').split(':'), (3600, 60, 1)))
+    for block in re.split(r'\n\s*\n', text.replace('\r', '').strip('\ufeff\n ')):
+        lines = block.split('\n')
+        i = next((i for i, x in enumerate(lines) if '-->' in x), None)
+        if i is not None:
+            a, b = lines[i].split('-->')
+            out.append([at(a), at(b.split()[0]), clean(re.sub('<[^>]+>', '', ' '.join(lines[i + 1:])))])
+    return out
+
+
+def commons(pool):
+    """The testimony from Wikimedia Commons that has Albanian subtitles written by people."""
+    folder = RAW / 'commons'
+    write('commons', decoded(pool, [((folder / 'intervista.webm').read_bytes(), {
+        'video': 'kujto-hyrie', 'group': 'kujto-hyrie', 'source': 'commons', 'captions': 'uploader',
+        'segments': srt_segments((folder / 'intervista.sq.srt').read_text(encoding='utf8'))})]))
+
+
+def noise(pool):
+    """Background noise and music, only for mixing under speech in training."""
+    for name in ('noise', 'music'):
+        def items():
+            for f in sorted((RAW / name).rglob('*.parquet')):
+                for batch in pq.ParquetFile(f).iter_batches(64):
+                    rows = batch.to_pylist()
+                    yield from decoded(pool, [(r['audio']['bytes'], {'text': '', 'source': name, 'group': name}) for r in rows])
+        write(name, items())
+
+
 def parliament(pool, names=('sq_al', 'sq_xk')):
     keep = ['human_transcript', 'asr_transcript', 'cer', 'snr', 'dnsmos_ovr', 'duration', 'source', 'source_url', 'source_start_s', 'source_end_s', 'session_date']
     left_out = collections.Counter()
@@ -93,4 +124,4 @@ if __name__ == '__main__':
     with ProcessPoolExecutor(3) as pool:
         for what in sys.argv[1:]:
             name, _, arg = what.partition(':')
-            {'cv': cv, 'gheg': gheg, 'parliament': parliament, 'yodas': yodas}[name](pool, *([arg.split(',')] if arg else []))
+            {'cv': cv, 'gheg': gheg, 'parliament': parliament, 'yodas': yodas, 'commons': commons, 'noise': noise}[name](pool, *([arg.split(',')] if arg else []))
