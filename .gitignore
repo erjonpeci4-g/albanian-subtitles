@@ -1,0 +1,11 @@
+.venv/
+.venv-app/
+__pycache__/
+.pytest_cache/
+data/
+models/
+runs/
+work/
+*.safetensors
+dist/
+*.log
