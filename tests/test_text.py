@@ -1,5 +1,5 @@
 import random
-from titra.text import align, cer, distance, loose, normalise, number_words, wer_counts
+from titra.text import align, align_long, cer, distance, loose, normalise, number_words, wer_counts
 
 
 def test_numbers():
@@ -24,4 +24,5 @@ def test_quick_distance_agrees_with_the_path():
     rnd = random.Random(1)
     for _ in range(300):
         a, b = ([rnd.choice('abc') for _ in range(rnd.randint(0, 90))] for _ in 'xy')
+        assert sum(o != '=' for o, *_ in align_long(a, b)) == distance(a, b)
         assert distance(a, b) == sum(o != '=' for o, *_ in align(a, b))

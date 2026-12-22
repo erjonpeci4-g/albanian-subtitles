@@ -80,6 +80,32 @@ def align(ref, hyp):
     return path[::-1]
 
 
+def align_long(ref, hyp):
+    """The same path as align(), with NumPy, for whole videos."""
+    import numpy as np
+    ids = {}
+    r, h = (np.array([ids.setdefault(w, len(ids)) for w in x], 'int32') for x in (ref, hyp))
+    n, m, steps = len(r), len(h), np.arange(len(h) + 1)
+    rows = np.zeros((n + 1, m + 1), 'int32')
+    rows[0] = steps
+    for i in range(1, n + 1):
+        row = rows[i - 1] + 1
+        row[1:] = np.minimum(row[1:], rows[i - 1][:-1] + (h != r[i - 1]))
+        rows[i] = np.minimum.accumulate(row - steps) + steps
+    path, i, j = [], n, m
+    while i or j:
+        if i and j and rows[i, j] == rows[i - 1, j - 1] + (r[i - 1] != h[j - 1]):
+            i, j = i - 1, j - 1
+            path.append(('=' if r[i] == h[j] else 's', i, j))
+        elif i and rows[i, j] == rows[i - 1, j] + 1:
+            i -= 1
+            path.append(('d', i, None))
+        else:
+            j -= 1
+            path.append(('i', None, j))
+    return path[::-1]
+
+
 def distance(a, b):
     """Edit distance only: quick, for long texts (bit-parallel, Myers/Hyyrö)."""
     if len(a) == 0:
