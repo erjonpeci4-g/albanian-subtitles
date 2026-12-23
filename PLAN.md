@@ -34,3 +34,9 @@ Next
 4. Train in slots of at most 90 minutes, choose the checkpoint on dev, then steps 6 to 8 of the plan. The test sets are scored once, at the end.
 
 **Libraries are kept offline (23 December).** The first training speed test hung for four minutes at 0% on the card: transformers looked online for an optional speed-up and the connection timed out. Training now sets HF_HUB_OFFLINE=1 and turns those add-ons off. A tiny training step with the network blocked runs and makes no lookups.
+
+**Voices kept apart by person, not by clip (23 December, before any test set was scored).** The first filter compared single 6-second voice prints and took the best match over a few thousand test clips. That kept only 7.2 hours. Averaging the clips of each person showed two groups with a gap near .65: about 20 hours were other people, dropped by mistake, and about 45 hours really were the same chairs and ministers as in the tests. So:
+- Clips of one sitting are grouped into people. A training person is dropped when the average voice is closer than .60 to a test person. On Common Voice, averages of 3 clips put 99% of same-person pairs above .62 and 99% of other pairs below .48.
+- The two parliament tests were redrawn from the same held-out sittings, from the people who speak least outside them, at most 4 minutes each: 198 clips, 48 min, 25 people (Albania) and 194 clips, 48 min, 20 people (Kosovo). The other test and development sets did not change.
+- Kept for training: 60.8 hours in 10,960 windows (Albania 30.1, Kosovo 25.3, Common Voice 3.6, Gheg 1.8).
+- Limits: the split is by voice, so a few people could still be on both sides. People in the parliament development sets may also speak in training, so development scores there can look a little too good. Test scores are the ones to trust.

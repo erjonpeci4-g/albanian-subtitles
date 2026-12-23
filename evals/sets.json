@@ -29,12 +29,12 @@
    "da41a9ba241168ea"
   ],
   "test-sq_al": [
-   200,
-   "8388a321f63d7f17"
+   198,
+   "188346bd286a008b"
   ],
   "test-sq_xk": [
-   218,
-   "cc34b63b02652b12"
+   194,
+   "a86cbcd4eefa2f8f"
   ],
   "test-video": [
    10,
@@ -62,5 +62,9 @@
   "sq_xk-2023-10-06",
   "sq_xk-2023-10-19",
   "sq_xk-2024-10-31"
- ]
+ ],
+ "people in the parliament tests": {
+  "sq_al": 25,
+  "sq_xk": 20
+ }
 }

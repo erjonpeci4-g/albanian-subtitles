@@ -1,0 +1,37 @@
+{
+ "cv": {
+  "kept": 3.64,
+  "in a development or test sitting or speaker": 2.22,
+  "not Albanian": 0.13,
+  "shares 8 words in a row with a test text": 0.04,
+  "same text twice": 0.01,
+  "too much or too little text for its length": 0.01
+ },
+ "gheg": {
+  "kept": 1.76,
+  "in a development or test sitting or speaker": 0.2
+ },
+ "sq_al": {
+  "kept": 30.14,
+  "text does not match the sound": 14.07,
+  "in a development or test sitting or speaker": 6.96,
+  "voice of a person in a test set": 2.76,
+  "too few clips to tell who is speaking": 1.97,
+  "too much or too little text for its length": 1.43,
+  "shares 8 words in a row with a test text": 0.59,
+  "not Albanian": 0.56,
+  "same text twice": 0.53
+ },
+ "sq_xk": {
+  "kept": 25.29,
+  "in a development or test sitting or speaker": 6.0,
+  "text does not match the sound": 3.96,
+  "voice of a person in a test set": 2.73,
+  "too few clips to tell who is speaking": 2.03,
+  "too much or too little text for its length": 1.79,
+  "not Albanian": 0.95,
+  "shares 8 words in a row with a test text": 0.53
+ },
+ "windows": 10960,
+ "hours kept": 60.83
+}

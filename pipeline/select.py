@@ -2,10 +2,11 @@
 
 python -m pipeline.select videos     whole videos for development and testing
 python -m pipeline.select tests      fixes the development and test sets (done once, before any training)
+python -m pipeline.select quiet      redraws the parliament tests from people who hardly speak outside them (after tests, before any scoring)
 python -m pipeline.select train      cleans, filters and packs the training set, away from those sets
 
-Kept apart: whole sittings, whole videos, and voices. A training clip whose voice is close to one in a test set is dropped,
-and so is one that shares a run of 8 words with a test text.
+Kept apart: whole sittings, whole videos, and voices. Clips of one sitting are grouped into people, and a training person whose
+average voice is close to a person in a test set is dropped. So is a clip that shares a run of 8 words with a test text.
 """
 import collections, hashlib, json, random, re, sys
 
@@ -16,7 +17,10 @@ from pipeline.voices import fingerprint, voices
 from titra.text import distance, normalise
 
 SETS = ROOT / 'data/sets'
-SAME_VOICE = .45     # voices closer than this count as the same person (95% of pairs of different people score lower)
+ONE_PERSON = .45     # clips of one sitting are grouped into one person down to this average closeness
+SAME_PERSON = .60    # average voices closer than this count as the same person (3+ clips each: 99% of same-person pairs score higher, 99% of others lower)
+FEWEST = 3           # an average of fewer clips says too little about who is speaking
+MOST_MINUTES = 4     # from one person in a parliament test
 WORST_CER = .30      # parliament text against the machine transcript that came with it: above this it is badly aligned or heavily edited
 AGREE = .30          # the same against our second model, for everything that is trained on
 RUN = 8
@@ -115,18 +119,69 @@ def videos():
         print(what, 'video', len(chosen), 'videos', round(sum(r['samples'] for r in chosen) / RATE / 60), 'min')
 
 
-def video_voices():
-    """A fingerprint every 6 s of each test video, so that its speakers can be kept out of training too."""
+def video_people():
+    """The people in the test videos, from a fingerprint of every subtitle of 1.5 s or longer."""
     path = SETS / 'test-video.voices.npy'
+    rows = load(SETS / 'test-video.jsonl')
     if not path.exists():
         out = []
-        for r in load(SETS / 'test-video.jsonl'):
+        for r in rows:
             x = audio(r)
             for a, b, _ in r['segments']:
                 if b - a >= 1.5:
                     out.append(fingerprint(x[int(a * RATE):int(b * RATE)]))
         np.save(path, np.stack(out).astype('float32'))
-    return np.load(path)
+    return people([{'group': r['group']} for r in rows for a, b, _ in r['segments'] if b - a >= 1.5], np.load(path))
+
+
+def average(v):
+    m = v.mean(0)
+    return m / np.linalg.norm(m)
+
+
+def people(rows, prints=None):
+    """Groups the clips of each sitting, video or named speaker into people: [(average voice, rows)]."""
+    from scipy.cluster.hierarchy import fcluster, linkage
+    if prints is None:
+        known = {f: voices(f) for f in {r['file'] for r in rows}}
+        prints = np.stack([known[r['file']][int(r['id'].rsplit('-', 1)[1])] for r in rows])
+    by, out = collections.defaultdict(list), []
+    for i, r in enumerate(rows):
+        by[r.get('speaker') or r['group']].append(i)
+    for i in map(np.array, by.values()):
+        who = fcluster(linkage(prints[i], 'average', metric='cosine'), 1 - ONE_PERSON, 'distance') if len(i) > 1 else np.ones(1)
+        out += [(average(prints[i[who == k]]), [rows[j] for j in i[who == k]]) for k in np.unique(who)]
+    return out
+
+
+def quiet():
+    """Chairs and ministers speak in every sitting. Testing on them would either leak their voice or cost most of the training speech."""
+    assert not list((ROOT / 'runs/out').glob('test-*')), 'a test set has been scored: it must not change any more'
+    marks = json.loads((ROOT / 'evals/sets.json').read_text())
+    held, rnd = set(marks['held out sittings']), random.Random(2027)
+    rows = [r for r in parliament() if why_not(r) is None]
+    dev = {r['group'] for name in ('sq_al', 'sq_xk') for r in load(SETS / f'dev-{name}.jsonl')}
+    minutes = lambda rs: sum(r['samples'] for r in rs) / RATE / 60
+    others = [p for p in people([r for r in rows if r['group'] not in held]) if len(p[1]) >= FEWEST]
+    voice, spoken = np.stack([v for v, _ in others]), np.array([minutes(rs) for _, rs in others])
+    for name in ('sq_al', 'sq_xk'):
+        mine = [p for p in people([r for r in rows if r['source'] == name and r['group'] in held - dev]) if len(p[1]) >= FEWEST]
+        mine.sort(key=lambda p: (spoken[voice @ p[0] > SAME_PERSON].sum(), p[1][0]['id']))
+        chosen, count = [], 0
+        for _, rs in mine:
+            if minutes(chosen) >= MINUTES['test']:
+                break
+            rnd.shuffle(rs)
+            taken = []
+            for r in rs:
+                if minutes(taken) < MOST_MINUTES:
+                    taken.append(r)
+            chosen, count = chosen + taken, count + 1
+        save(SETS / f'test-{name}.jsonl', chosen)
+        print('test', name, len(chosen), 'clips', round(minutes(chosen)), 'min', count, 'people', len({c['group'] for c in chosen}), 'sittings')
+        marks['sets'][f'test-{name}'] = [len(chosen), hashlib.sha256((SETS / f'test-{name}.jsonl').read_bytes()).hexdigest()[:16]]
+        marks.setdefault('people in the parliament tests', {})[name] = count
+    (ROOT / 'evals/sets.json').write_text(json.dumps(marks, indent=1))
 
 
 def runs(text):
@@ -135,8 +190,8 @@ def runs(text):
 
 
 def held_out():
-    """Texts and voices of every development and test set, YouTube and interview videos included."""
-    texts, prints = set(), []
+    """Texts of every development and test set, and the average voice of each person in the tests, videos included."""
+    texts, who = set(), video_people()
     for f in sorted(SETS.glob('*.jsonl')):
         if f.stem[:4] not in ('dev-', 'test'):
             continue
@@ -145,8 +200,8 @@ def held_out():
             for t in [r['text']] if 'text' in r else [s[2] for s in r['segments']]:
                 texts |= runs(t)
         if f.stem.startswith('test') and 'segments' not in rows[0]:
-            prints.append(np.stack([voices(r['file'])[int(r['id'].rsplit('-', 1)[1])] for r in rows]))
-    return texts, np.concatenate([*prints, video_voices()])
+            who += people(rows)
+    return texts, np.stack([v for v, rs in who if len(rs) >= FEWEST])
 
 
 def pack(rows, rnd, longest=28.):
@@ -183,7 +238,7 @@ def pack(rows, rnd, longest=28.):
 def train():
     rnd = random.Random(1)
     held = set(json.loads((ROOT / 'evals/sets.json').read_text())['held out sittings'])
-    texts, prints = held_out()
+    texts, tested = held_out()
     dev = {r['id'] for f in SETS.glob('dev-*.jsonl') for r in load(f)}
     report, kept = collections.defaultdict(collections.Counter), []
     pools = {'cv': load('cv-train') + load('cv-dev'), 'gheg': [r for r in load('gheg') if r['speaker'] == 'gheg-spk01'], 'parliament': parliament()}
@@ -195,6 +250,13 @@ def train():
         second |= {r['id']: r['hyp'] for r in load(f)}
     seen = set()
     for source, rows in pools.items():
+        banned, unsure = set(), set()
+        if source != 'cv':  # Common Voice says who is speaking
+            for v, rs in people([r for r in rows if r['group'] not in held and (source == 'gheg' or why_not(r) is None)]):
+                if len(rs) < FEWEST:
+                    unsure |= {r['id'] for r in rs}
+                elif float((tested @ v).max()) > SAME_PERSON:
+                    banned |= {r['id'] for r in rs}
         for r in rows:
             hours, name = r['samples'] / RATE / 3600, r['source']
             why = why_not(r) if source != 'gheg' else (None if r['samples'] <= 29 * RATE else 'too short or too long')
@@ -202,8 +264,10 @@ def train():
                 why = 'in a development or test sitting or speaker'
             elif not why and runs(r['text']) & texts:
                 why = 'shares 8 words in a row with a test text'
-            elif not why and source != 'cv' and float((prints @ voices(r['file'])[int(r['id'].rsplit('-', 1)[1])]).max()) > SAME_VOICE:
+            elif not why and r['id'] in banned:
                 why = 'voice of a person in a test set'
+            elif not why and r['id'] in unsure:
+                why = 'too few clips to tell who is speaking'
             elif not why and r['id'] in second:
                 a, b = normalise(r['text']), normalise(second[r['id']])
                 if distance(a, b) > AGREE * len(a):
@@ -227,4 +291,4 @@ def train():
 
 
 if __name__ == '__main__':
-    {'tests': tests, 'videos': videos, 'train': train}[sys.argv[1]]()
+    {'tests': tests, 'videos': videos, 'quiet': quiet, 'train': train}[sys.argv[1]]()
