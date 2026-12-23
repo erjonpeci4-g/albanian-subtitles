@@ -40,3 +40,5 @@ Next
 - The two parliament tests were redrawn from the same held-out sittings, from the people who speak least outside them, at most 4 minutes each: 198 clips, 48 min, 25 people (Albania) and 194 clips, 48 min, 20 people (Kosovo). The other test and development sets did not change.
 - Kept for training: 60.8 hours in 10,960 windows (Albania 30.1, Kosovo 25.3, Common Voice 3.6, Gheg 1.8).
 - Limits: the split is by voice, so a few people could still be on both sides. People in the parliament development sets may also speak in training, so development scores there can look a little too good. Test scores are the ones to trust.
+
+**First baseline speeds do not count (23 December).** When the stuck speed test was stopped at 12:00, its script went on to the next batch size and shared the card with the baseline run until 12:40, outside the queue. Baseline texts and accuracy are not affected, but the speeds logged in that time are too low (Whisper medium took 33 minutes for one small set). Speed is measured again, alone on the card, in step 5.
