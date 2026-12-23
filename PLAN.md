@@ -32,3 +32,5 @@ Next
 2. `python -m pipeline.voices sq_al-train sq_al-test sq_xk-train sq_xk-test`, then `python -m pipeline.select train`.
 3. Baselines on all dev sets: small, medium, turbo, large-v3, futo, Flutra. Score with `evals.score`.
 4. Train in slots of at most 90 minutes, choose the checkpoint on dev, then steps 6 to 8 of the plan. The test sets are scored once, at the end.
+
+**Libraries are kept offline (23 December).** The first training speed test hung for four minutes at 0% on the card: transformers looked online for an optional speed-up and the connection timed out. Training now sets HF_HUB_OFFLINE=1 and turns those add-ons off. A tiny training step with the network blocked runs and makes no lookups.

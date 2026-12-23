@@ -3,9 +3,11 @@
 python -m train.lora <run name> --set data/sets/train.jsonl --epochs 2 --minutes 80
 Everything needed to go on is saved in runs/<name>: add-on, optimiser, step and random state.
 """
-import argparse, json, math, random, time
+import argparse, json, math, os, random, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+os.environ.update(HF_HUB_OFFLINE='1', USE_HUB_KERNELS='0')  # every file is on disk; transformers otherwise looks for optional extras online and can hang
 
 import numpy as np
 import torch
@@ -77,7 +79,7 @@ def main():
     began = time.time()
 
     from transformers import WhisperForConditionalGeneration
-    model = WhisperForConditionalGeneration.from_pretrained(a.base, dtype=torch.bfloat16, attn_implementation='sdpa')
+    model = WhisperForConditionalGeneration.from_pretrained(a.base, dtype=torch.bfloat16, attn_implementation='sdpa', use_kernels=False)
     model = add_lora(model.cuda(), a.rank, a.rank)
     model.gradient_checkpointing_enable({'use_reentrant': False})
     model.config.use_cache = False
