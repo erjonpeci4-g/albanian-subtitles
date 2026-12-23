@@ -90,13 +90,14 @@ def commons(pool):
 
 def noise(pool):
     """Background noise and music, only for mixing under speech in training."""
-    for name in ('noise', 'music'):
-        def items():
-            for f in sorted((RAW / name).rglob('*.parquet')):
-                for batch in pq.ParquetFile(f).iter_batches(64):
-                    rows = batch.to_pylist()
-                    yield from decoded(pool, [(r['audio']['bytes'], {'text': '', 'source': name, 'group': name}) for r in rows])
-        write(name, items())
+    folder = RAW / 'noise'
+    write('noise', decoded(pool, [(f.read_bytes(), {'text': '', 'source': 'noise', 'group': 'noise'}) for f in sorted(folder.rglob('*.wav'))]))
+
+    def music():
+        for f in sorted(folder.rglob('*.parquet')):
+            for batch in pq.ParquetFile(f).iter_batches(16, columns=['audio']):
+                yield from decoded(pool, [(r['audio']['bytes'], {'text': '', 'source': 'music', 'group': 'music'}) for r in batch.to_pylist()])
+    write('music', music())
 
 
 def parliament(pool, names=('sq_al', 'sq_xk')):

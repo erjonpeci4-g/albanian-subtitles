@@ -26,8 +26,6 @@ Done
 - Own conversion of Whisper large-v3 has the same SHA-256 as Systran's published file, so the add-on plan works.
 - App, `start.py`, `make_zip.py`, `titra/addon.py`, `evals/video.py` written. 13 tests passed. Not tried: editing and export in the browser, `start.py`, the zip.
 
-Known problem
-- `pipeline.prepare noise` gave 0 music clips: look at how the files in `data/raw/noise` are laid out (the code looks in `data/raw/noise` and `data/raw/music`), then run it again.
 
 Next
 1. Read `runs/logs/b1.log` (Whisper medium on dev-cv) and `runs/logs/bench.log` (memory and speed of training at batch 4, 2, 6). Both were waiting for the card.
