@@ -42,3 +42,15 @@ Next
 - Limits: the split is by voice, so a few people could still be on both sides. People in the parliament development sets may also speak in training, so development scores there can look a little too good. Test scores are the ones to trust.
 
 **First baseline speeds do not count (23 December).** When the stuck speed test was stopped at 12:00, its script went on to the next batch size and shared the card with the baseline run until 12:40, outside the queue. Baseline texts and accuracy are not affected, but the speeds logged in that time are too low (Whisper medium took 33 minutes for one small set). Speed is measured again, alone on the card, in step 5.
+
+**Training speed and settings (23 December, alone on the card).** Batch 2, 4 and 6: 2.4, 4.5 and 6.5 seconds per step, 3.7, 4.2 and 4.7 GB. That is about 1.1 seconds per 28-second window whatever the batch, so the smaller, safer 4 is used, with 4 batches per update. Run `sq1`: LoRA rank 16 on every attention and feed-forward layer of Whisper large-v3, 28.8 million numbers trained, learning rate 2e-4 falling to near zero, 2 passes over 60.8 hours, 1,370 updates, about 7 hours in turns of 80 minutes (`work/slots.sh`).
+
+**Existing models on the development sets (words wrong):**
+
+| | Common Voice | Gheg | Parliament AL | Parliament XK | Videos |
+|---|---|---|---|---|---|
+| FUTO small, Albanian | 38.7% | 60.8% | 43.0% | 47.3% | 42.0% |
+| Whisper large-v3 | 58.1% | 63.1% | 46.8% | 52.2% | 43.4% |
+| Whisper turbo | 66.3% | 65.7% | 46.8% | 48.7% | 44.6% |
+| Whisper medium | 96.2% | 82.9% | 136.1% | 125.6% | 74.0% |
+| Whisper small | to redo | 88.2% | 96.6% | 101.4% | 85.5% |

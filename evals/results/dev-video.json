@@ -1,0 +1,237 @@
+{
+ "whisper-small-ct2": {
+  "wer": 0.8552,
+  "range": [
+   0.8379,
+   0.8751
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.8242,
+  "cer": 0.3483,
+  "start off by, middle": 0.14,
+  "starts within 0.5 s": 0.815,
+  "minutes": 24.1,
+  "seconds needed": 34.3,
+  "times real time": 42.2,
+  "unsure": {
+   "0.3": {
+    "marked": 0.182,
+    "marked and wrong": 0.913,
+    "wrong words that are marked": 0.203
+   },
+   "0.4": {
+    "marked": 0.36,
+    "marked and wrong": 0.908,
+    "wrong words that are marked": 0.401
+   },
+   "0.5": {
+    "marked": 0.555,
+    "marked and wrong": 0.889,
+    "wrong words that are marked": 0.605
+   },
+   "0.6": {
+    "marked": 0.705,
+    "marked and wrong": 0.87,
+    "wrong words that are marked": 0.751
+   },
+   "0.7": {
+    "marked": 0.817,
+    "marked and wrong": 0.85,
+    "wrong words that are marked": 0.85
+   },
+   "0.8": {
+    "marked": 0.888,
+    "marked and wrong": 0.835,
+    "wrong words that are marked": 0.909
+   }
+  }
+ },
+ "whisper-medium-ct2": {
+  "wer": 0.7396,
+  "range": [
+   0.6977,
+   0.784
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.7149,
+  "cer": 0.3693,
+  "start off by, middle": 0.1,
+  "starts within 0.5 s": 0.845,
+  "minutes": 24.1,
+  "seconds needed": 133.5,
+  "times real time": 10.8,
+  "unsure": {
+   "0.3": {
+    "marked": 0.101,
+    "marked and wrong": 0.851,
+    "wrong words that are marked": 0.133
+   },
+   "0.4": {
+    "marked": 0.218,
+    "marked and wrong": 0.862,
+    "wrong words that are marked": 0.29
+   },
+   "0.5": {
+    "marked": 0.347,
+    "marked and wrong": 0.832,
+    "wrong words that are marked": 0.447
+   },
+   "0.6": {
+    "marked": 0.505,
+    "marked and wrong": 0.803,
+    "wrong words that are marked": 0.627
+   },
+   "0.7": {
+    "marked": 0.642,
+    "marked and wrong": 0.766,
+    "wrong words that are marked": 0.761
+   },
+   "0.8": {
+    "marked": 0.773,
+    "marked and wrong": 0.714,
+    "wrong words that are marked": 0.855
+   }
+  }
+ },
+ "whisper-turbo-ct2": {
+  "wer": 0.4463,
+  "range": [
+   0.3994,
+   0.5057
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.4302,
+  "cer": 0.1542,
+  "start off by, middle": 0.33,
+  "starts within 0.5 s": 0.665,
+  "minutes": 24.1,
+  "seconds needed": 42.8,
+  "times real time": 33.7,
+  "unsure": {
+   "0.3": {
+    "marked": 0.008,
+    "marked and wrong": 0.714,
+    "wrong words that are marked": 0.014
+   },
+   "0.4": {
+    "marked": 0.023,
+    "marked and wrong": 0.703,
+    "wrong words that are marked": 0.041
+   },
+   "0.5": {
+    "marked": 0.051,
+    "marked and wrong": 0.738,
+    "wrong words that are marked": 0.094
+   },
+   "0.6": {
+    "marked": 0.111,
+    "marked and wrong": 0.748,
+    "wrong words that are marked": 0.208
+   },
+   "0.7": {
+    "marked": 0.194,
+    "marked and wrong": 0.718,
+    "wrong words that are marked": 0.348
+   },
+   "0.8": {
+    "marked": 0.334,
+    "marked and wrong": 0.649,
+    "wrong words that are marked": 0.543
+   }
+  }
+ },
+ "whisper-large-v3-ct2": {
+  "wer": 0.434,
+  "range": [
+   0.3935,
+   0.4811
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.4164,
+  "cer": 0.1558,
+  "start off by, middle": 0.6,
+  "starts within 0.5 s": 0.415,
+  "minutes": 24.1,
+  "seconds needed": 69.2,
+  "times real time": 20.9,
+  "unsure": {
+   "0.3": {
+    "marked": 0.005,
+    "marked and wrong": 0.769,
+    "wrong words that are marked": 0.009
+   },
+   "0.4": {
+    "marked": 0.015,
+    "marked and wrong": 0.775,
+    "wrong words that are marked": 0.029
+   },
+   "0.5": {
+    "marked": 0.04,
+    "marked and wrong": 0.791,
+    "wrong words that are marked": 0.083
+   },
+   "0.6": {
+    "marked": 0.095,
+    "marked and wrong": 0.764,
+    "wrong words that are marked": 0.187
+   },
+   "0.7": {
+    "marked": 0.179,
+    "marked and wrong": 0.691,
+    "wrong words that are marked": 0.32
+   },
+   "0.8": {
+    "marked": 0.313,
+    "marked and wrong": 0.63,
+    "wrong words that are marked": 0.511
+   }
+  }
+ },
+ "futo-small-sq-ct2": {
+  "wer": 0.4201,
+  "range": [
+   0.3789,
+   0.4747
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.4115,
+  "cer": 0.1523,
+  "start off by, middle": 0.17,
+  "starts within 0.5 s": 0.772,
+  "minutes": 24.1,
+  "seconds needed": 19.9,
+  "times real time": 72.8,
+  "unsure": {
+   "0.3": {
+    "marked": 0.007,
+    "marked and wrong": 0.944,
+    "wrong words that are marked": 0.017
+   },
+   "0.4": {
+    "marked": 0.019,
+    "marked and wrong": 0.943,
+    "wrong words that are marked": 0.049
+   },
+   "0.5": {
+    "marked": 0.043,
+    "marked and wrong": 0.9,
+    "wrong words that are marked": 0.106
+   },
+   "0.6": {
+    "marked": 0.093,
+    "marked and wrong": 0.763,
+    "wrong words that are marked": 0.192
+   },
+   "0.7": {
+    "marked": 0.172,
+    "marked and wrong": 0.731,
+    "wrong words that are marked": 0.341
+   },
+   "0.8": {
+    "marked": 0.288,
+    "marked and wrong": 0.65,
+    "wrong words that are marked": 0.507
+   }
+  }
+ }
+}

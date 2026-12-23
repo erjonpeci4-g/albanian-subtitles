@@ -1,0 +1,87 @@
+{
+ "futo-small-sq-ct2": {
+  "wer": 0.43,
+  "range": [
+   0.3976,
+   0.4652
+  ],
+  "cer": 0.1693,
+  "wer without ë ç": 0.4226,
+  "clips": 72,
+  "words": 2428,
+  "wrong: all": 0.3616,
+  "wrong: name": 0.5077,
+  "wrong: has ë or ç": 0.3876,
+  "wrong: number": 0.7959,
+  "extra words": 0.0684,
+  "only ë, ç or apostrophe wrong": 0.0062
+ },
+ "whisper-large-v3-ct2": {
+  "wer": 0.4675,
+  "range": [
+   0.4411,
+   0.4961
+  ],
+  "cer": 0.1798,
+  "wer without ë ç": 0.4502,
+  "clips": 72,
+  "words": 2428,
+  "wrong: all": 0.3937,
+  "wrong: name": 0.6154,
+  "wrong: has ë or ç": 0.3967,
+  "wrong: number": 0.449,
+  "extra words": 0.0737,
+  "only ë, ç or apostrophe wrong": 0.0152
+ },
+ "whisper-medium-ct2": {
+  "wer": 1.3608,
+  "range": [
+   1.2227,
+   1.4877
+  ],
+  "cer": 0.7269,
+  "wer without ë ç": 1.3447,
+  "clips": 72,
+  "words": 2428,
+  "wrong: all": 0.8089,
+  "wrong: name": 0.8692,
+  "wrong: has ë or ç": 0.8235,
+  "wrong: number": 0.898,
+  "extra words": 0.5519,
+  "only ë, ç or apostrophe wrong": 0.0111
+ },
+ "whisper-small-ct2": {
+  "wer": 0.9662,
+  "range": [
+   0.9336,
+   1.0017
+  ],
+  "cer": 0.4669,
+  "wer without ë ç": 0.9366,
+  "clips": 72,
+  "words": 2428,
+  "wrong: all": 0.8394,
+  "wrong: name": 0.9308,
+  "wrong: has ë or ç": 0.8744,
+  "wrong: number": 0.9592,
+  "extra words": 0.1269,
+  "only ë, ç or apostrophe wrong": 0.0161
+ },
+ "whisper-turbo-ct2": {
+  "wer": 0.4683,
+  "range": [
+   0.4213,
+   0.5193
+  ],
+  "cer": 0.1784,
+  "wer without ë ç": 0.4526,
+  "clips": 72,
+  "words": 2428,
+  "wrong: all": 0.3929,
+  "wrong: name": 0.5692,
+  "wrong: has ë or ç": 0.404,
+  "wrong: number": 0.3673,
+  "extra words": 0.0754,
+  "only ë, ç or apostrophe wrong": 0.0128
+ }
+}
