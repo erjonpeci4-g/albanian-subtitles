@@ -233,5 +233,52 @@
     "wrong words that are marked": 0.507
    }
   }
+ },
+ "flutra-turbo-sq-ct2": {
+  "wer": 0.2892,
+  "range": [
+   0.2444,
+   0.35
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.2817,
+  "cer": 0.1138,
+  "start off by, middle": 0.3,
+  "starts within 0.5 s": 0.685,
+  "minutes": 24.1,
+  "seconds needed": 43.2,
+  "times real time": 33.4,
+  "unsure": {
+   "0.3": {
+    "marked": 0.002,
+    "marked and wrong": 0.833,
+    "wrong words that are marked": 0.007
+   },
+   "0.4": {
+    "marked": 0.007,
+    "marked and wrong": 0.737,
+    "wrong words that are marked": 0.021
+   },
+   "0.5": {
+    "marked": 0.021,
+    "marked and wrong": 0.804,
+    "wrong words that are marked": 0.067
+   },
+   "0.6": {
+    "marked": 0.048,
+    "marked and wrong": 0.705,
+    "wrong words that are marked": 0.136
+   },
+   "0.7": {
+    "marked": 0.082,
+    "marked and wrong": 0.692,
+    "wrong words that are marked": 0.229
+   },
+   "0.8": {
+    "marked": 0.148,
+    "marked and wrong": 0.656,
+    "wrong words that are marked": 0.39
+   }
+  }
  }
 }

@@ -1,4 +1,20 @@
 {
+ "flutra-turbo-sq-ct2": {
+  "wer": 0.0375,
+  "range": [
+   0.0212,
+   0.0554
+  ],
+  "cer": 0.0077,
+  "wer without ë ç": 0.0317,
+  "clips": 300,
+  "words": 2398,
+  "wrong: all": 0.0334,
+  "wrong: has ë or ç": 0.0287,
+  "wrong: name": 0.0545,
+  "extra words": 0.0042,
+  "only ë, ç or apostrophe wrong": 0.0058
+ },
  "futo-small-sq-ct2": {
   "wer": 0.3866,
   "range": [
@@ -46,22 +62,6 @@
   "wrong: name": 0.8,
   "extra words": 0.2289,
   "only ë, ç or apostrophe wrong": 0.0263
- },
- "whisper-small-ct2": {
-  "wer": 0.9837,
-  "range": [
-   0.9387,
-   1.1161
-  ],
-  "cer": 0.4049,
-  "wer without ë ç": 0.9422,
-  "clips": 100,
-  "words": 675,
-  "wrong: all": 0.8948,
-  "wrong: has ë or ç": 0.9457,
-  "wrong: name": 0.8571,
-  "extra words": 0.0889,
-  "only ë, ç or apostrophe wrong": 0.0222
  },
  "whisper-turbo-ct2": {
   "wer": 0.6635,

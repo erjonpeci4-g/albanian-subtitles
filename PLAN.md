@@ -56,3 +56,8 @@ Next
 | Whisper small | to redo | 88.2% | 96.6% | 101.4% | 85.5% |
 
 **App tried in the browser (23 December, small stand-in model on the processor).** Example video, checking marked words, editing, splitting, joining, moving times, deleting, undo and both downloads work, in Albanian and English, at 1600 and 375 pixels wide. Fixed: the phone header squashed the title, and opening a video by its own link said there were no words to check. The two examples come from Wikimedia Commons (T7, CC BY 3.0; Vyolltsa, CC BY 4.0), made smaller, credits in `app/examples/credits.json`. Neither is in the training speech.
+
+**The model to beat is Flutra (23 December).** `Flutra/whisper-large-v3-turbo-sq-v2` on the development sets, words wrong: videos 28.9% (25.9% and 32.0% on the two), parliament 31.9% in both countries, Gheg 56.0%, Common Voice 3.8%.
+- The Common Voice number does not count: its card names Common Voice 19 as training data and sets no test speakers aside, so it has most likely seen these clips. In every table that number is marked. FUTO small learned from Flutra, so its Common Voice number may be helped a little too.
+- Flutra states no licence. It is used for comparison only: nothing is trained from it, on its output, or shipped with it.
+- Aim for our model: clearly below Flutra on the videos, parliament and Gheg. If it is not, the report says so.

@@ -1,4 +1,21 @@
 {
+ "flutra-turbo-sq-ct2": {
+  "wer": 0.3188,
+  "range": [
+   0.2608,
+   0.3973
+  ],
+  "cer": 0.1256,
+  "wer without ë ç": 0.3116,
+  "clips": 79,
+  "words": 2776,
+  "wrong: all": 0.277,
+  "wrong: has ë or ç": 0.2952,
+  "wrong: name": 0.2889,
+  "wrong: number": 0.6207,
+  "extra words": 0.0418,
+  "only ë, ç or apostrophe wrong": 0.0061
+ },
  "futo-small-sq-ct2": {
   "wer": 0.4726,
   "range": [
