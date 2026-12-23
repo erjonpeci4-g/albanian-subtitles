@@ -83,7 +83,7 @@ mark{background:none;color:inherit;border-bottom:3px solid var(--check)}
 .credit{color:var(--soft);font-size:15px}.credit a{color:inherit}
 @media (max-width:860px){
   .top{padding:14px 18px}#shelf{padding:18px}.hero{padding:5vh 16px 4vh}.go{flex-direction:column}
-  #edit header{padding:8px 10px;gap:8px;flex-wrap:wrap}#edit header h2{font-size:17px;flex:1}
+  #edit header{padding:8px 10px;gap:8px;flex-wrap:wrap}#edit header h2{font-size:17px;flex:1 1 40%}#edit header .lang{order:1}#edit header a.b{order:2;flex:1 1 40%}
   #edit header .b,#edit header button{padding:9px 11px;font-size:16px}
   .two{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:0}
   .left{gap:0;padding:0}.screen{max-height:34vh}#strip{height:44px;border-radius:0}.credit{display:none}
@@ -260,7 +260,7 @@ function wave(){if(!v)return;const g=strip.getContext('2d'),r=devicePixelRatio,w
 strip.onclick=e=>{const[f,s]=strip.view||[0,1];stop=null;video.currentTime=f+e.offsetX/strip.clientWidth*s}
 addEventListener('resize',wave)
 addEventListener('beforeunload',()=>save(true))
-speak();route()
+speak();ask('/api/state').then(s=>{state=s;route()}).catch(()=>{})
 </script>
 </body>
 </html>

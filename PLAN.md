@@ -54,3 +54,5 @@ Next
 | Whisper turbo | 66.3% | 65.7% | 46.8% | 48.7% | 44.6% |
 | Whisper medium | 96.2% | 82.9% | 136.1% | 125.6% | 74.0% |
 | Whisper small | to redo | 88.2% | 96.6% | 101.4% | 85.5% |
+
+**App tried in the browser (23 December, small stand-in model on the processor).** Example video, checking marked words, editing, splitting, joining, moving times, deleting, undo and both downloads work, in Albanian and English, at 1600 and 375 pixels wide. Fixed: the phone header squashed the title, and opening a video by its own link said there were no words to check. The two examples come from Wikimedia Commons (T7, CC BY 3.0; Vyolltsa, CC BY 4.0), made smaller, credits in `app/examples/credits.json`. Neither is in the training speech.
