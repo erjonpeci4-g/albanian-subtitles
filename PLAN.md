@@ -87,3 +87,13 @@ Read with care: the Gheg speaker answers the same questions as the training spea
 A second training round on YouTube speech is left out: the aim (clearly below Flutra on videos) is met on development, and only about two usable hours of it exist.
 
 **Subtitles came half a second early, repaired (24 December, on development videos only).** Whisper ignores silence, so the first word after a pause was placed in the pause. `titra/timing.py` moves such words to where the voice detector hears speech. Same words, first word of a subtitle within 0.3 s of the hand-made one: 26% before, about 90% after. The uploaders' own times are the reference, and there are only two development videos, so the test decides.
+
+## Rules for the final test, written before any test set was scored (24 December, 22:20)
+
+- Settings from the development videos: 8-bit weights with 16-bit arithmetic (`int8_float16`), 2 readings kept at a time (beam 2), 8 windows at once, words placed by the voice detector, words under 0.7 confidence marked.
+  - Words wrong on development videos: 16-bit 19.1%, 8-bit 18.6% (no loss); beam 2 18.1% at 17x real time; beam 5 18.0% at 13x. The differences are small, so the quicker one is used.
+  - Marking under 0.7: about 1 word in 10 is marked, half of the marked words are wrong, and they are a third of all wrong words.
+- Every model gets the same settings, the same voice detection and the same cutting into windows. This helps the older models too.
+- The model is `sq1` step 1,370. No other version is scored on the tests.
+- **Main number: words wrong on the 10 test videos**, with a 95% range. Then parliament AL and XK, Gheg, Common Voice; letters wrong; ë/ç, names and numbers; start times with and without the voice detector; 8-bit against 16-bit; speed alone on the card.
+- Each set is scored once. If a fault is found in our code afterwards, it is written down and both numbers are given.

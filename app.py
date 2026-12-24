@@ -22,7 +22,7 @@ from titra.media import RATE, decode
 HERE = Path(__file__).resolve().parent
 STORE, EXAMPLES, MODEL = HERE / 'data/app', HERE / 'app/examples', Path(os.environ.get('TITRA_MODEL', HERE / 'models/titra-sq'))
 PORT = 8016
-UNSURE = .5  # words below this confidence are marked; chosen on development videos (see PLAN.md)
+UNSURE = .7  # words below this confidence are marked; chosen on development videos (see PLAN.md)
 
 app = FastAPI()
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost'])

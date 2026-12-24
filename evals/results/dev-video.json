@@ -290,11 +290,12 @@
   "words": 2673,
   "wer without ë ç": 0.1792,
   "cer": 0.0819,
-  "start off by, middle": 0.6,
-  "starts within 0.5 s": 0.41,
+  "start off by, middle": 0.06,
+  "starts within 0.3 s": 0.908,
+  "starts within 0.5 s": 0.932,
   "minutes": 24.1,
-  "seconds needed": 103.6,
-  "times real time": 13.9,
+  "seconds needed": 80.9,
+  "times real time": 17.9,
   "unsure": {
    "0.3": {
     "marked": 0.005,
@@ -325,6 +326,150 @@
     "marked": 0.184,
     "marked and wrong": 0.432,
     "wrong words that are marked": 0.487
+   }
+  }
+ },
+ "titra-sq-float16": {
+  "wer": 0.1912,
+  "range": [
+   0.1535,
+   0.2379
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.1829,
+  "cer": 0.0867,
+  "start off by, middle": 0.06,
+  "starts within 0.3 s": 0.9,
+  "starts within 0.5 s": 0.924,
+  "minutes": 24.1,
+  "seconds needed": 74.5,
+  "times real time": 19.4,
+  "unsure": {
+   "0.3": {
+    "marked": 0.006,
+    "marked and wrong": 0.647,
+    "wrong words that are marked": 0.024
+   },
+   "0.4": {
+    "marked": 0.012,
+    "marked and wrong": 0.647,
+    "wrong words that are marked": 0.047
+   },
+   "0.5": {
+    "marked": 0.033,
+    "marked and wrong": 0.609,
+    "wrong words that are marked": 0.121
+   },
+   "0.6": {
+    "marked": 0.061,
+    "marked and wrong": 0.581,
+    "wrong words that are marked": 0.209
+   },
+   "0.7": {
+    "marked": 0.109,
+    "marked and wrong": 0.515,
+    "wrong words that are marked": 0.334
+   },
+   "0.8": {
+    "marked": 0.191,
+    "marked and wrong": 0.417,
+    "wrong words that are marked": 0.474
+   }
+  }
+ },
+ "titra-sq-beam5": {
+  "wer": 0.1799,
+  "range": [
+   0.1409,
+   0.2279
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.1725,
+  "cer": 0.0796,
+  "start off by, middle": 0.06,
+  "starts within 0.3 s": 0.909,
+  "starts within 0.5 s": 0.932,
+  "minutes": 24.1,
+  "seconds needed": 108.6,
+  "times real time": 13.3,
+  "unsure": {
+   "0.3": {
+    "marked": 0.006,
+    "marked and wrong": 0.75,
+    "wrong words that are marked": 0.027
+   },
+   "0.4": {
+    "marked": 0.013,
+    "marked and wrong": 0.657,
+    "wrong words that are marked": 0.052
+   },
+   "0.5": {
+    "marked": 0.032,
+    "marked and wrong": 0.562,
+    "wrong words that are marked": 0.113
+   },
+   "0.6": {
+    "marked": 0.057,
+    "marked and wrong": 0.516,
+    "wrong words that are marked": 0.184
+   },
+   "0.7": {
+    "marked": 0.103,
+    "marked and wrong": 0.491,
+    "wrong words that are marked": 0.315
+   },
+   "0.8": {
+    "marked": 0.185,
+    "marked and wrong": 0.407,
+    "wrong words that are marked": 0.472
+   }
+  }
+ },
+ "titra-sq-beam2": {
+  "wer": 0.1807,
+  "range": [
+   0.1442,
+   0.227
+  ],
+  "words": 2673,
+  "wer without ë ç": 0.1732,
+  "cer": 0.0824,
+  "start off by, middle": 0.06,
+  "starts within 0.3 s": 0.905,
+  "starts within 0.5 s": 0.929,
+  "minutes": 24.1,
+  "seconds needed": 84.8,
+  "times real time": 17.0,
+  "unsure": {
+   "0.3": {
+    "marked": 0.005,
+    "marked and wrong": 0.643,
+    "wrong words that are marked": 0.02
+   },
+   "0.4": {
+    "marked": 0.013,
+    "marked and wrong": 0.657,
+    "wrong words that are marked": 0.052
+   },
+   "0.5": {
+    "marked": 0.033,
+    "marked and wrong": 0.598,
+    "wrong words that are marked": 0.124
+   },
+   "0.6": {
+    "marked": 0.059,
+    "marked and wrong": 0.53,
+    "wrong words that are marked": 0.197
+   },
+   "0.7": {
+    "marked": 0.105,
+    "marked and wrong": 0.481,
+    "wrong words that are marked": 0.317
+   },
+   "0.8": {
+    "marked": 0.186,
+    "marked and wrong": 0.409,
+    "wrong words that are marked": 0.475
    }
   }
  }

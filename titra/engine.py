@@ -38,7 +38,8 @@ class Options:
     pad: float = .2          # kept around speech
     threshold: float = .4    # how sure the voice detector must be
     batch: int = 8
-    beam: int = 1
+    beam: int = 2
+    snap: bool = True        # move words to where the voice is (titra/timing.py)
 
 
 def speech(audio, o):
@@ -184,7 +185,7 @@ class Titra:
             some = order[k:k + self.o.batch]
             for i, found in zip(some, self.read([audio[slice(*parts[i])] for i in some])):
                 at = parts[i][0] / RATE
-                got[i] = place([Word(w.text, w.start + at, w.end + at, round(w.sure, 3)) for w in found], spoken)
+                got[i] = place([Word(w.text, w.start + at, w.end + at, round(w.sure, 3)) for w in found], spoken if self.o.snap else [])
                 done += parts[i][1] - parts[i][0]
             if progress:
                 progress(done / total, [w for i in sorted(got) for w in got[i]])

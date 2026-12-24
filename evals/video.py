@@ -72,15 +72,15 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('model'), p.add_argument('set')
     p.add_argument('--compute', default='int8_float16'), p.add_argument('--batch', type=int, default=8)
-    p.add_argument('--beam', type=int, default=1), p.add_argument('--device', default='cuda'), p.add_argument('--redo', action='store_true')
-    p.add_argument('--tag', default='')
+    p.add_argument('--beam', type=int, default=2), p.add_argument('--device', default='cuda'), p.add_argument('--redo', action='store_true')
+    p.add_argument('--tag', default=''), p.add_argument('--no-snap', action='store_true')
     a = p.parse_args()
     rows = load(ROOT / f'data/sets/{a.set}.jsonl')
     path = ROOT / f'runs/video/{a.set}/{a.model}{a.tag}.json'
     if path.exists() and not a.redo:
         saved = json.loads(path.read_text(encoding='utf8'))
     else:
-        titra = Titra(ROOT / 'models' / a.model, a.device, a.compute, Options(batch=a.batch, beam=a.beam))
+        titra = Titra(ROOT / 'models' / a.model, a.device, a.compute, Options(batch=a.batch, beam=a.beam, snap=not a.no_snap))
         titra.transcribe(audio(rows[0])[:60 * RATE])  # warm up
         saved = {}
         for r in rows:
