@@ -1,0 +1,50 @@
+{
+ "titra-sq": {
+  "wer": 0.6388,
+  "range": [
+   0.595,
+   0.6862
+  ],
+  "words": 15047,
+  "wer without ë ç": 0.6345,
+  "cer": 0.4394,
+  "start off by, middle": 0.38,
+  "starts within 0.3 s": 0.409,
+  "starts within 0.5 s": 0.583,
+  "minutes": 121.0,
+  "seconds needed": 723.9,
+  "times real time": 10.0,
+  "unsure": {
+   "0.3": {
+    "marked": 0.016,
+    "marked and wrong": 0.804,
+    "wrong words that are marked": 0.024
+   },
+   "0.4": {
+    "marked": 0.04,
+    "marked and wrong": 0.845,
+    "wrong words that are marked": 0.063
+   },
+   "0.5": {
+    "marked": 0.082,
+    "marked and wrong": 0.842,
+    "wrong words that are marked": 0.13
+   },
+   "0.6": {
+    "marked": 0.142,
+    "marked and wrong": 0.823,
+    "wrong words that are marked": 0.22
+   },
+   "0.7": {
+    "marked": 0.222,
+    "marked and wrong": 0.796,
+    "wrong words that are marked": 0.332
+   },
+   "0.8": {
+    "marked": 0.334,
+    "marked and wrong": 0.752,
+    "wrong words that are marked": 0.471
+   }
+  }
+ }
+}

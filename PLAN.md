@@ -99,3 +99,11 @@ A second training round on YouTube speech is left out: the aim (clearly below Fl
 - Each set is scored once. If a fault is found in our code afterwards, it is written down and both numbers are given.
 
 **Examples (24 December).** The trained model reads the news report nearly without mistakes (19 of 333 words marked, mostly names). The second example, a noisy school play about Wikipedia, is read badly (179 of 645 marked, several lines make no sense). It is taken out of the app, and the README says that noisy recordings and people acting or talking over each other are still hard. On the processor alone the news report took 4 minutes for 2.4 minutes of video, with other work running.
+
+## Two faults found during the final test (24 December, 23:30)
+
+**1. Part of the video test is not Albanian speech.** Our model got 63.9% of words wrong over the 10 test videos. Reading the output showed why: several videos from North Macedonia are spoken in Macedonian and only their subtitles are Albanian, a translation. They were chosen by reading the subtitles, not by the spoken language. That is my mistake. No model can score there.
+- The repair, decided before any other model's test result was looked at: plain Whisper large-v3, not our model, is asked which language is spoken (`evals/language.py`). **A video counts only if more than half of its speech is heard as Albanian.** The same rule for every model.
+- It was found after seeing our score, so both numbers are reported: all 10 videos as planned, and the videos that pass. The hard Albanian ones stay in: the council debate (its subtitles are an edited version of what was said) and the testimony (spoken Gheg, subtitles in standard Albanian).
+
+**2. The test was interrupted.** At 23:17 another session stopped every Python program on the laptop by accident. The Common Voice step of our model was lost and is run again; that is the same scoring, not a second try. Our script then shared the card with the next test for about 5 minutes, until I stopped it. Speeds measured after 23:17 in that run do not count. Our model's video, parliament and Gheg results were finished before that and are complete.
