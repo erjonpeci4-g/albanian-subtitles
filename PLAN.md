@@ -62,7 +62,7 @@ Next
 - Flutra states no licence. It is used for comparison only: nothing is trained from it, on its output, or shipped with it.
 - Aim for our model: clearly below Flutra on the videos, parliament and Gheg. If it is not, the report says so.
 
-**Training finished (24 December).** `sq1` ran all 1,370 updates over 60.8 hours of speech twice, in turns from 23 December 14:22 to 24 December 21:10, about 7.3 hours on the card, most of the rest waiting for it. Stopping and going on worked every time. The check loss on people and sittings not trained on fell to the last step:
+**Training finished (24 December).** `sq1` ran all 1,370 updates over 60.8 hours of speech twice, in turns from 23 December 14:22 to 24 December 21:10, about 8.3 hours of training steps (average of the logged times) plus loading and checks; the rest was waiting for the card. Stopping and going on worked every time. The check loss on people and sittings not trained on fell to the last step:
 
 | | before | step 341 | step 700 | step 1,100 | step 1,370 |
 |---|---|---|---|---|---|
@@ -72,3 +72,5 @@ Next
 | Parliament XK | 1.00 | 0.44 | 0.36 | 0.34 | **0.34** |
 
 It never rose again, so the last step is the model. The curve is nearly flat at the end because the learning rate runs out; more or different data would be the next lever, not more passes.
+
+**The add-on lands in the right place (24 December).** Patching Systran's published file with NumPy was compared, weight by weight, with merging in PyTorch and converting with CTranslate2's own tool: 1,046 weights, 352 changed by the training, largest difference between the two ways 0.00003, which is 16-bit rounding. 13 tests pass.
