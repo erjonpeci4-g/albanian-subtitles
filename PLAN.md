@@ -61,3 +61,14 @@ Next
 - The Common Voice number does not count: its card names Common Voice 19 as training data and sets no test speakers aside, so it has most likely seen these clips. In every table that number is marked. FUTO small learned from Flutra, so its Common Voice number may be helped a little too.
 - Flutra states no licence. It is used for comparison only: nothing is trained from it, on its output, or shipped with it.
 - Aim for our model: clearly below Flutra on the videos, parliament and Gheg. If it is not, the report says so.
+
+**Training finished (24 December).** `sq1` ran all 1,370 updates over 60.8 hours of speech twice, in turns from 23 December 14:22 to 24 December 21:10, about 7.3 hours on the card, most of the rest waiting for it. Stopping and going on worked every time. The check loss on people and sittings not trained on fell to the last step:
+
+| | before | step 341 | step 700 | step 1,100 | step 1,370 |
+|---|---|---|---|---|---|
+| Common Voice | 0.84 | 0.36 | 0.29 | 0.27 | **0.26** |
+| Gheg | 1.44 | 0.70 | 0.59 | 0.54 | **0.53** |
+| Parliament AL | 1.11 | 0.54 | 0.47 | 0.45 | **0.44** |
+| Parliament XK | 1.00 | 0.44 | 0.36 | 0.34 | **0.34** |
+
+It never rose again, so the last step is the model. The curve is nearly flat at the end because the learning rate runs out; more or different data would be the next lever, not more passes.
