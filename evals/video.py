@@ -54,7 +54,7 @@ def summary(results):
     return {'wer': round(rate(cells), 4), 'range': [round(again[25], 4), round(again[974], 4)], 'words': n,
             'wer without ë ç': round(sum(r['soft'] for r in results) / n, 4),
             'cer': round(sum(r['letters'][0] for r in results) / sum(r['letters'][1] for r in results), 4),
-            'start off by, middle': round(float(np.median(off)), 2), 'starts within 0.5 s': round(float(np.mean(off < .5)), 3)}
+            'start off by, middle': round(float(np.median(off)), 2), 'starts within 0.3 s': round(float(np.mean(off < .3)), 3), 'starts within 0.5 s': round(float(np.mean(off < .5)), 3)}
 
 
 def unsure(results, levels=(.3, .4, .5, .6, .7, .8)):

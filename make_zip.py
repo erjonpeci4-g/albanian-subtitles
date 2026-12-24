@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 FILES = ['start.py', 'app.py', 'requirements.txt', 'README.md', 'LICENSE.md', 'app/page.html', 'models/titra-sq-lora.safetensors',
-         *[f'titra/{f}.py' for f in ('__init__', 'addon', 'engine', 'gpu', 'lines', 'media')],
+         *[f'titra/{f}.py' for f in ('__init__', 'addon', 'engine', 'gpu', 'lines', 'media', 'timing')],
          *[str(p.relative_to(HERE)).replace('\\', '/') for d in ('app/examples', 'app/fonts') for p in sorted((HERE / d).iterdir())]]
 
 if __name__ == '__main__':

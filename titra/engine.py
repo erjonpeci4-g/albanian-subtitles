@@ -5,6 +5,7 @@
 3. Windows are read several at a time by Whisper, in CTranslate2.
 4. A window whose text loops or is far too long for its length is read again in smaller pieces.
 5. Every word gets a start, an end and a confidence from the model's own attention and token probabilities.
+6. Words are moved to where the voice detector hears speech (titra/timing.py).
 """
 import re, zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -14,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from titra.media import RATE
+from titra.timing import place, stretches, voice
 
 WINDOW, FRAMES = 30 * RATE, 3000
 
@@ -146,8 +148,6 @@ class Titra:
                 sure = float(np.exp(np.mean(np.log(np.maximum(probs[first:i], 1e-6)))))
                 words.append(Word(text, begin, max(begin + .02, min(finish, length)), sure))
             first = i
-        for w in words:  # a pause at the end of a word is not part of it
-            w.end = min(w.end, w.start + .35 + .12 * len(w.text))
         return words
 
     def read(self, waves, depth=0):
@@ -177,13 +177,14 @@ class Titra:
     def transcribe(self, audio, progress=None):
         """audio: float32 at 16 kHz. Returns every word in order."""
         parts, words = windows(speech(audio, self.o), self.o), []
+        spoken = stretches(voice(audio))
         order = sorted(range(len(parts)), key=lambda i: i // (4 * self.o.batch) * 1e9 - (parts[i][1] - parts[i][0]))
         done, total, got = 0, sum(b - a for a, b in parts) or 1, {}
         for k in range(0, len(order), self.o.batch):
             some = order[k:k + self.o.batch]
             for i, found in zip(some, self.read([audio[slice(*parts[i])] for i in some])):
                 at = parts[i][0] / RATE
-                got[i] = [Word(w.text, round(w.start + at, 2), round(w.end + at, 2), round(w.sure, 3)) for w in found]
+                got[i] = place([Word(w.text, w.start + at, w.end + at, round(w.sure, 3)) for w in found], spoken)
                 done += parts[i][1] - parts[i][0]
             if progress:
                 progress(done / total, [w for i in sorted(got) for w in got[i]])

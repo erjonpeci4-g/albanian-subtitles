@@ -74,3 +74,16 @@ Next
 It never rose again, so the last step is the model. The curve is nearly flat at the end because the learning rate runs out; more or different data would be the next lever, not more passes.
 
 **The add-on lands in the right place (24 December).** Patching Systran's published file with NumPy was compared, weight by weight, with merging in PyTorch and converting with CTranslate2's own tool: 1,046 weights, 352 changed by the training, largest difference between the two ways 0.00003, which is 16-bit rounding. 13 tests pass.
+
+**The trained model on the development sets (24 December, words wrong):**
+
+| | Common Voice | Gheg | Parliament AL | Parliament XK | Videos |
+|---|---|---|---|---|---|
+| Whisper large-v3, before | 58.1% | 63.1% | 46.8% | 52.2% | 43.4% |
+| Flutra, best existing | 3.8% (most likely trained on these clips) | 56.0% | 31.9% | 31.9% | 28.9% |
+| **Titra** | **23.3%** | **31.8%** | **20.5%** | **17.3%** | **18.6%** |
+
+Read with care: the Gheg speaker answers the same questions as the training speaker, and the parliament clips share their style of transcript with the training speech. The videos are the fair comparison: nothing like them was trained on. Whisper small on Common Voice, redone: 99.2%.
+A second training round on YouTube speech is left out: the aim (clearly below Flutra on videos) is met on development, and only about two usable hours of it exist.
+
+**Subtitles came half a second early, repaired (24 December, on development videos only).** Whisper ignores silence, so the first word after a pause was placed in the pause. `titra/timing.py` moves such words to where the voice detector hears speech. Same words, first word of a subtitle within 0.3 s of the hand-made one: 26% before, about 90% after. The uploaders' own times are the reference, and there are only two development videos, so the test decides.

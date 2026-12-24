@@ -33,6 +33,57 @@
   "extra words": 0.0817,
   "only ë, ç or apostrophe wrong": 0.0065
  },
+ "titra-sq-int8_float16-beam5": {
+  "wer": 0.3092,
+  "range": [
+   0.3092,
+   0.3092
+  ],
+  "cer": 0.0898,
+  "wer without ë ç": 0.2974,
+  "clips": 30,
+  "words": 1530,
+  "wrong: all": 0.2745,
+  "wrong: has ë or ç": 0.3102,
+  "wrong: number": 0.5714,
+  "wrong: name": 0.25,
+  "extra words": 0.0346,
+  "only ë, ç or apostrophe wrong": 0.0105
+ },
+ "titra-sq-int8_float16": {
+  "wer": 0.319,
+  "range": [
+   0.319,
+   0.319
+  ],
+  "cer": 0.0968,
+  "wer without ë ç": 0.3046,
+  "clips": 30,
+  "words": 1530,
+  "wrong: all": 0.2824,
+  "wrong: has ë or ç": 0.3201,
+  "wrong: number": 0.5714,
+  "wrong: name": 0.25,
+  "extra words": 0.0366,
+  "only ë, ç or apostrophe wrong": 0.0137
+ },
+ "titra-sq": {
+  "wer": 0.3176,
+  "range": [
+   0.3176,
+   0.3176
+  ],
+  "cer": 0.0965,
+  "wer without ë ç": 0.3033,
+  "clips": 30,
+  "words": 1530,
+  "wrong: all": 0.2804,
+  "wrong: has ë or ç": 0.3267,
+  "wrong: number": 0.5714,
+  "wrong: name": 0.25,
+  "extra words": 0.0373,
+  "only ë, ç or apostrophe wrong": 0.0131
+ },
  "whisper-large-v3-ct2": {
   "wer": 0.6314,
   "range": [
