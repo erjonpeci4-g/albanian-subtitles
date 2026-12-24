@@ -1,4 +1,4 @@
-"""Makes the app's small example videos from the originals on Wikimedia Commons. python -m pipeline.examples
+"""Makes the app's small example video from the original on Wikimedia Commons. python -m pipeline.examples
 
 The pictures are made smaller and saved as MP4, nothing else is changed. Credits go to app/examples/credits.json.
 """
@@ -9,7 +9,7 @@ import av
 from pipeline.store import ROOT
 
 FROM, TO = ROOT / 'data/raw/commons', ROOT / 'app/examples'
-CHOSEN = {'lajme': ('Posta, KEK-u e KED-si vazhdojnë punën', 540, 'T7'), 'wikipedia': ('Si funksionon Wikipedia', 640, 'Vyolltsa')}
+CHOSEN = {'lajme': ('Posta, KEK-u e KED-si vazhdojnë punën', 540, 'T7')}
 
 
 def shrink(source, target, height):

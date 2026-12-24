@@ -97,3 +97,5 @@ A second training round on YouTube speech is left out: the aim (clearly below Fl
 - The model is `sq1` step 1,370. No other version is scored on the tests.
 - **Main number: words wrong on the 10 test videos**, with a 95% range. Then parliament AL and XK, Gheg, Common Voice; letters wrong; ë/ç, names and numbers; start times with and without the voice detector; 8-bit against 16-bit; speed alone on the card.
 - Each set is scored once. If a fault is found in our code afterwards, it is written down and both numbers are given.
+
+**Examples (24 December).** The trained model reads the news report nearly without mistakes (19 of 333 words marked, mostly names). The second example, a noisy school play about Wikipedia, is read badly (179 of 645 marked, several lines make no sense). It is taken out of the app, and the README says that noisy recordings and people acting or talking over each other are still hard. On the processor alone the news report took 4 minutes for 2.4 minutes of video, with other work running.
