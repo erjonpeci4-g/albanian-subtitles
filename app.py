@@ -16,11 +16,13 @@ from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from titra.engine import speech
 from titra.lines import cues, srt, vtt
 from titra.media import RATE, decode
 
 HERE = Path(__file__).resolve().parent
 STORE, EXAMPLES, MODEL = HERE / 'data/app', HERE / 'app/examples', Path(os.environ.get('TITRA_MODEL', HERE / 'models/titra-sq'))
+LANGUAGE = HERE / 'models/language'
 PORT = 8016
 UNSURE = .7  # words below this confidence are marked; chosen on development videos (see PLAN.md)
 
@@ -72,7 +74,7 @@ def get(id):
 
 # Reading
 
-def read(titra, v):
+def read(titra, language, v):
     try:
         sound = decode(str(STORE / v['id'] / v['file']))
     except Exception:
@@ -84,6 +86,8 @@ def read(titra, v):
     size = max(1, len(sound) // 1200)
     peaks = np.abs(sound[:len(sound) // size * size]).reshape(-1, size).max(1)
     v['wave'] = [round(float(p), 2) for p in peaks / max(.05, peaks.max())]
+    if language and not v.get('anyway') and (other := language.other(sound, speech(sound, titra.o))):
+        return dict(state='failed', problem='language', heard=other)
     started = time.perf_counter()
 
     def progress(done, words):
@@ -96,8 +100,10 @@ def read(titra, v):
 
 def worker():
     from titra.engine import Titra
+    from titra.language import Language
     try:
         titra = Titra(MODEL, os.environ.get('TITRA_DEVICE', 'auto'))
+        language = Language(LANGUAGE) if (LANGUAGE / 'model.bin').exists() else None
         model.update(state='ready', device=titra.device)
     except Exception as e:
         return model.update(state='failed', problem=str(e)[:300])
@@ -107,7 +113,7 @@ def worker():
             continue
         v['state'] = 'reading'
         try:
-            v.update(read(titra, v))
+            v.update(read(titra, language, v))
         except Exception as e:
             print('failed:', repr(e), flush=True)
             v.update(state='failed', problem='memory' if 'memory' in str(e).lower() else 'other')
@@ -132,7 +138,7 @@ def font(name: str):
 @app.get('/api/state')
 def state():
     with lock:
-        items = [{k: v.get(k) for k in ('id', 'name', 'state', 'progress', 'seconds', 'problem')} for v in sorted(videos.values(), key=lambda v: -v['added'])]
+        items = [{k: v.get(k) for k in ('id', 'name', 'state', 'progress', 'seconds', 'problem', 'heard')} for v in sorted(videos.values(), key=lambda v: -v['added'])]
     return {'model': model, 'unsure': UNSURE, 'videos': items,
             'examples': json.loads((EXAMPLES / 'credits.json').read_text(encoding='utf-8')) if (EXAMPLES / 'credits.json').exists() else []}
 
@@ -172,6 +178,18 @@ def example(name: str):
 @app.get('/api/videos/{id}')
 def one(id: str):
     return get(id)
+
+
+@app.post('/api/videos/{id}/anyway')
+def anyway(id: str):
+    """The language check can be wrong, so the person has the last word."""
+    v = get(id)
+    if v.get('problem') != 'language':
+        raise HTTPException(409)
+    v.update(state='waiting', problem=None, anyway=True, progress=0)
+    save(v)
+    waiting.put(id)
+    return {'id': id}
 
 
 @app.get('/api/videos/{id}/media')

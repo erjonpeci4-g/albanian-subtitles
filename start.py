@@ -14,7 +14,9 @@ PY = ENV / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
 URL = 'http://127.0.0.1:8016'
 WHISPER = 'https://huggingface.co/Systran/faster-whisper-large-v3/resolve/main/'
 SHA = '69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1'
-MODEL, ADDON = HERE / 'models/titra-sq', HERE / 'models/titra-sq-lora.safetensors'
+LISTENER = 'https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/'  # only tells which language is spoken
+LISTENER_SHA = 'd01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9'
+LANGUAGE, MODEL, ADDON = HERE / 'models/language', HERE / 'models/titra-sq', HERE / 'models/titra-sq-lora.safetensors'
 CARD = ['nvidia-cublas-cu12==12.9.2.10'] if sys.platform == 'win32' else ['nvidia-cublas-cu12', 'nvidia-cudnn-cu12']
 
 
@@ -45,7 +47,7 @@ def packages():
     done.write_text(wanted)
 
 
-def download(name, path):
+def download(name, path, source=WHISPER):
     """Goes on where it stopped if the connection breaks."""
     if path.exists():
         return
@@ -53,7 +55,7 @@ def download(name, path):
     while True:
         have = part.stat().st_size if part.exists() else 0
         try:
-            r = urllib.request.urlopen(urllib.request.Request(WHISPER + name, headers={'Range': f'bytes={have}-'} if have else {}), timeout=60)
+            r = urllib.request.urlopen(urllib.request.Request(source + name, headers={'Range': f'bytes={have}-'} if have else {}), timeout=60)
             size, last = have + int(r.headers.get('Content-Length', 0)), 0
             with r, open(part, 'ab' if have else 'wb') as f:
                 while chunk := r.read(1 << 20):
@@ -94,6 +96,22 @@ def model():
     plain.unlink()
 
 
+def language():
+    if (LANGUAGE / 'model.bin').exists():
+        return
+    LANGUAGE.mkdir(parents=True, exist_ok=True)
+    print('Downloading the small model that checks the language (0.15 GB, only the first time)...', flush=True)
+    for name in ('config.json', 'tokenizer.json', 'vocabulary.txt'):
+        download(name, LANGUAGE / name, LISTENER)
+    new = LANGUAGE / 'new.bin'
+    download('model.bin', new, LISTENER)
+    with open(new, 'rb') as f:
+        if hashlib.file_digest(f, 'sha256').hexdigest() != LISTENER_SHA:
+            new.unlink()
+            sys.exit('The download was damaged. Run this again.')
+    new.replace(LANGUAGE / 'model.bin')
+
+
 def open_page():
     for _ in range(600):
         if get(URL + '/api/state') is not None:
@@ -113,6 +131,7 @@ if __name__ == '__main__':
     try:
         packages()
         model()
+        language()
         threading.Thread(target=open_page, daemon=True).start()
         subprocess.run([PY, '-X', 'utf8', HERE / 'app.py'], cwd=HERE)
     except subprocess.CalledProcessError as e:

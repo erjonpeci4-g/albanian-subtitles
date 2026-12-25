@@ -49,11 +49,12 @@ You need the zip (the training is too large for this repository), Python 3.11 or
 python start.py
 ```
 
-The first start downloads about 3.1 GB and the Python packages. After that it opens at http://127.0.0.1:8016 and needs no internet.
+The first start downloads about 3.3 GB and the Python packages. After that it opens at http://127.0.0.1:8016 and needs no internet.
 
 ## How it works
 
 1. A voice detector finds the speech and cuts it at pauses, at most 28 seconds a piece.
+   Plain Whisper base then checks the language, because the trained model writes Albanian whatever it hears. A video in another language is refused, with a button to go on anyway. On 150 short Albanian practice clips it refused none, but its limits were set on those same clips.
 2. The trained model writes down each piece, eight at a time.
 3. Each word gets a time and a confidence. Words that landed in a pause are moved to where the voice is.
 4. Words are joined into lines that are short enough to read, broken where a sentence breaks.

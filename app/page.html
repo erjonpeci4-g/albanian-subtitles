@@ -43,11 +43,12 @@ label.b:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
 #shelf{background:var(--night);padding:22px 32px 30px}
 #shelf h2{font-size:19px;margin-bottom:12px}
 #shelf ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-#shelf li{display:flex;background:var(--room);border-radius:4px}
+#shelf li{display:flex;flex-wrap:wrap;background:var(--room);border-radius:4px}
 #shelf li button:first-child{flex:1;min-width:0;text-align:left;background:none;display:grid;gap:2px}
 #shelf li button:first-child:hover{background:var(--lift)}
 #shelf li strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #shelf li span{color:var(--soft);font-size:16px}
+#shelf li .anyway{order:1;flex-basis:100%}
 #shelf li button:last-child{background:none;color:var(--soft)}
 #shelf li button:last-child:hover{color:#fff;background:var(--lift)}
 #say{position:fixed;left:50%;bottom:26px;translate:-50%;background:#fff;color:var(--ink);padding:12px 20px;border-radius:4px;z-index:9;max-width:92vw;font-weight:600;box-shadow:0 8px 30px #0008}
@@ -135,16 +136,16 @@ mark{background:none;color:inherit;border-bottom:3px solid var(--check)}
 
 <script>
 const T={
-sq:{headline:'Titra shqip për çdo video',choose:'Zgjidh një video',example:'Provo një shembull',stays:'Videoja mbetet në kompjuterin tënd. Vetëm për përdorim jo fitimprurës.',yours:'Videot e tua',back:'Videot',
+sq:{headline:'Titra për video në shqip',choose:'Zgjidh një video',example:'Provo një shembull',stays:'Videoja mbetet në kompjuterin tënd. Vetëm për përdorim jo fitimprurës.',yours:'Videot e tua',back:'Videot',
  srt:'Shkarko SRT',vtt:'Shkarko VTT',other:'English',waiting:'Në radhë',reading:'Duke dëgjuar',ready:'Gati',failed:'Nuk u lexua',sending:'Duke hapur videon',
  next:n=>n==1?'Kontrollo fjalën e fundit':`Kontrollo tjetrën (${n})`,none:'Nuk ka më fjalë për të kontrolluar',undo:'Zhbëj',ok:'Në rregull',split:'Ndaje te kursori',join:'Bashko me tjetrën',del:'Fshije',cancel:'Mbylle',
  begins:'Fillon',ends:'Mbaron',unsure:'Kontrollo:',remove:'Fshije videon',sure:'Të fshihet videoja bashkë me titrat?',lost:'Aplikacioni nuk përgjigjet. Nise përsëri me start.py.',
- sound:'Në këtë skedar nuk u gjet zë.',speech:'Në këtë video nuk u gjet e folur.',memory:'Karta grafike nuk ka memorie të lirë. Mbyll programet e tjera dhe provoje përsëri.',problem:'Diçka shkoi keq me këtë video.',model:'Modeli nuk u hap: ',loading:'Modeli po hapet',from:'Videoja:'},
-en:{headline:'Albanian subtitles for any video',choose:'Choose a video',example:'Use an example',stays:'Your video stays on your computer. For non-commercial use only.',yours:'Your videos',back:'Videos',
+ sound:'Në këtë skedar nuk u gjet zë.',speech:'Në këtë video nuk u gjet e folur.',memory:'Karta grafike nuk ka memorie të lirë. Mbyll programet e tjera dhe provoje përsëri.',problem:'Diçka shkoi keq me këtë video.',model:'Modeli nuk u hap: ',loading:'Modeli po hapet',language:l=>`Kjo video duket se është në ${l}. Titra shkruan vetëm shqip.`,foreign:l=>`Jo shqip (${l})`,anyway:'Titroje gjithsesi',from:'Videoja:'},
+en:{headline:'Subtitles for videos in Albanian',choose:'Choose a video',example:'Use an example',stays:'Your video stays on your computer. For non-commercial use only.',yours:'Your videos',back:'Videos',
  srt:'Download SRT',vtt:'Download VTT',other:'Shqip',waiting:'Waiting',reading:'Listening',ready:'Ready',failed:'Could not be read',sending:'Opening the video',
  next:n=>n==1?'Check the last word':`Check the next word (${n})`,none:'No words left to check',undo:'Undo',ok:'Done',split:'Split at cursor',join:'Join with next',del:'Delete',cancel:'Close',
  begins:'Starts',ends:'Ends',unsure:'Check:',remove:'Delete video',sure:'Delete the video and its subtitles?',lost:'The app is not answering. Start it again with start.py.',
- sound:'No sound was found in this file.',speech:'No speech was found in this video.',memory:'The graphics card has no free memory. Close other programs and try again.',problem:'Something went wrong with this video.',model:'The model could not be opened: ',loading:'The model is opening',from:'Video:'}}
+ sound:'No sound was found in this file.',speech:'No speech was found in this video.',memory:'The graphics card has no free memory. Close other programs and try again.',problem:'Something went wrong with this video.',model:'The model could not be opened: ',loading:'The model is opening',language:l=>`This video sounds like ${l}. Titra only writes Albanian.`,foreign:l=>`Not Albanian (${l})`,anyway:'Subtitle it anyway',from:'Video:'}}
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)]
 let lang=localStorage.lang||'sq',t=T[lang],state={videos:[],examples:[],model:{}},v=null,open=null,past=[],timer,saving,shown=-1
 const video=$('video'),lines=$('#lines'),strip=$('#strip')
@@ -159,11 +160,14 @@ function speak(){t=T[lang];document.documentElement.lang=lang;$$('[data-t]').for
 $$('[data-lang]').forEach(e=>e.onclick=()=>{lang=localStorage.lang=lang=='sq'?'en':'sq';speak()})
 
 /* start */
-function status(x){return x.state=='failed'?t.failed:x.state=='reading'?`${t.reading} ${Math.round(x.progress*100)}%`:x.state=='waiting'?(state.model.state=='loading'?t.loading:t.waiting):`${t.ready}, ${clock(x.seconds||0)}`}
+const tongue=x=>{try{return new Intl.DisplayNames([lang],{type:'language'}).of(x.heard)}catch{return x.heard}}
+const why=x=>x.problem=='language'?t.language(tongue(x)):t[x.problem]||t.problem
+function status(x){return x.state=='failed'?(x.problem=='language'?t.foreign(tongue(x)):t.failed):x.state=='reading'?`${t.reading} ${Math.round(x.progress*100)}%`:x.state=='waiting'?(state.model.state=='loading'?t.loading:t.waiting):`${t.ready}, ${clock(x.seconds||0)}`}
 function shelf(){
   $('#examples').replaceChildren(...state.examples.slice(0,1).map(e=>el('button',{className:'other',textContent:t.example,onclick:async()=>go((await ask('/api/examples/'+e.id,{method:'POST'})).id)})))
   $('#shelf').hidden=!state.videos.length
   $('#shelf ul').replaceChildren(...state.videos.map(x=>el('li',{},el('button',{onclick:()=>go(x.id)},el('strong',{textContent:x.name}),el('span',{textContent:status(x)})),
+    ...(x.problem=='language'?[el('button',{className:'anyway',textContent:t.anyway,onclick:async()=>go((await ask('/api/videos/'+x.id+'/anyway',{method:'POST'})).id)})]:[]),
     el('button',{textContent:t.del,ariaLabel:t.remove+' '+x.name,onclick:async()=>{if(confirm(t.sure)){await ask('/api/videos/'+x.id,{method:'DELETE'});poll()}}}))))
   if(state.model.state=='failed')say(t.model+state.model.problem,0)
 }
@@ -173,7 +177,7 @@ addEventListener('dragover',e=>{e.preventDefault();$('#start').classList.add('ov
 addEventListener('dragleave',e=>{if(!e.relatedTarget)$('#start').classList.remove('over')})
 addEventListener('drop',e=>{e.preventDefault();$('#start').classList.remove('over');send(e.dataTransfer.files[0])})
 async function poll(){clearTimeout(timer);state=await ask('/api/state');shelf()
-  if(v&&v.state!='ready'){const seen=v.cues.length;v=await ask('/api/videos/'+v.id);if(v.state=='failed'){say(t[v.problem]||t.problem,8000);location.hash=''}else draw(v.cues.length!=seen||v.state=='ready')}
+  if(v&&v.state!='ready'){const seen=v.cues.length;v=await ask('/api/videos/'+v.id);if(v.state=='failed'){say(why(v),8000);location.hash=''}else draw(v.cues.length!=seen||v.state=='ready')}
   if(state.videos.some(x=>['waiting','reading'].includes(x.state))||state.model.state=='loading')timer=setTimeout(poll,700)}
 
 /* editor */
@@ -181,7 +185,7 @@ const go=id=>location.hash=id
 addEventListener('hashchange',route)
 async function route(){const id=location.hash.slice(1);await save(true);open=null;past=[];shown=-1
   if(!id){v=null;video.pause();video.removeAttribute('src');video.load()}
-  else try{v=await ask('/api/videos/'+id);if(v.state=='failed'){say(t[v.problem]||t.problem,8000);v=null;return go('')}video.src=`/api/videos/${id}/media`}catch{v=null;return go('')}
+  else try{v=await ask('/api/videos/'+id);if(v.state=='failed'){say(why(v),8000);v=null;return go('')}video.src=`/api/videos/${id}/media`}catch{v=null;return go('')}
   $('#start').hidden=!!v;$('#edit').hidden=!v;if(v)draw(true);poll()}
 $('#back').onclick=()=>go('')
 function draw(all=true){
