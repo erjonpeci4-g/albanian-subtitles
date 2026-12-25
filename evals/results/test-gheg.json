@@ -15,6 +15,22 @@
   "extra words": 0.0486,
   "only ë, ç or apostrophe wrong": 0.0086
  },
+ "futo-small-sq-ct2-int8_float16-beam2": {
+  "wer": 0.7051,
+  "range": [
+   0.7051,
+   0.7051
+  ],
+  "cer": 0.2612,
+  "wer without ë ç": 0.695,
+  "clips": 141,
+  "words": 7178,
+  "wrong: all": 0.6106,
+  "wrong: has ë or ç": 0.6164,
+  "wrong: name": 0.7294,
+  "extra words": 0.0945,
+  "only ë, ç or apostrophe wrong": 0.0071
+ },
  "titra-sq-beam2": {
   "wer": 0.4627,
   "range": [
@@ -62,5 +78,53 @@
   "wrong: name": 0.6353,
   "extra words": 0.091,
   "only ë, ç or apostrophe wrong": 0.0086
+ },
+ "whisper-medium-ct2-int8_float16-beam2": {
+  "wer": 0.9167,
+  "range": [
+   0.9167,
+   0.9167
+  ],
+  "cer": 0.3928,
+  "wer without ë ç": 0.8986,
+  "clips": 141,
+  "words": 7178,
+  "wrong: all": 0.8038,
+  "wrong: has ë or ç": 0.7736,
+  "wrong: name": 0.8235,
+  "extra words": 0.1128,
+  "only ë, ç or apostrophe wrong": 0.0123
+ },
+ "whisper-small-ct2-int8_float16-beam2": {
+  "wer": 0.9823,
+  "range": [
+   0.9823,
+   0.9823
+  ],
+  "cer": 0.4407,
+  "wer without ë ç": 0.9671,
+  "clips": 141,
+  "words": 7178,
+  "wrong: all": 0.8883,
+  "wrong: has ë or ç": 0.9238,
+  "wrong: name": 0.8588,
+  "extra words": 0.094,
+  "only ë, ç or apostrophe wrong": 0.0081
+ },
+ "whisper-turbo-ct2-int8_float16-beam2": {
+  "wer": 0.7662,
+  "range": [
+   0.7662,
+   0.7662
+  ],
+  "cer": 0.2923,
+  "wer without ë ç": 0.7541,
+  "clips": 141,
+  "words": 7178,
+  "wrong: all": 0.6442,
+  "wrong: has ë or ç": 0.6024,
+  "wrong: name": 0.6353,
+  "extra words": 0.122,
+  "only ë, ç or apostrophe wrong": 0.0079
  }
 }

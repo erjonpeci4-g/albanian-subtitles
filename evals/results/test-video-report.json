@@ -42,6 +42,49 @@
    "Testimony, Wikimedia Commons": 0.6976
   }
  },
+ "futo-small-sq-ct2": {
+  "all": {
+   "wer": 0.7917,
+   "range": [
+    0.742,
+    0.8388
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.7861,
+   "cer": 0.4951,
+   "start off by, middle": 0.38,
+   "starts within 0.3 s": 0.423,
+   "starts within 0.5 s": 0.587,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.7237,
+   "range": [
+    0.676,
+    0.7697
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.7182,
+   "cer": 0.434,
+   "start off by, middle": 0.37,
+   "starts within 0.3 s": 0.433,
+   "starts within 0.5 s": 0.6,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.194,
+    "marked and wrong": 0.818,
+    "wrong words that are marked": 0.264
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.4145,
+   "Council debate, North Macedonia": 0.7835,
+   "Essay on emigration": 0.2088,
+   "Testimony, Wikimedia Commons": 0.7838
+  }
+ },
  "titra-sq-float16": {
   "all": {
    "wer": 0.6417,
@@ -211,6 +254,135 @@
    "Speech in parliament on road contracts": 0.4015,
    "Council debate, North Macedonia": 0.786,
    "Essay on emigration": 0.2879,
+   "Testimony, Wikimedia Commons": 0.7509
+  }
+ },
+ "whisper-medium-ct2": {
+  "all": {
+   "wer": 0.8671,
+   "range": [
+    0.8412,
+    0.8967
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.8513,
+   "cer": 0.5267,
+   "start off by, middle": 0.49,
+   "starts within 0.3 s": 0.356,
+   "starts within 0.5 s": 0.503,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.8443,
+   "range": [
+    0.8145,
+    0.8751
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.8258,
+   "cer": 0.48,
+   "start off by, middle": 0.48,
+   "starts within 0.3 s": 0.362,
+   "starts within 0.5 s": 0.512,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.613,
+    "marked and wrong": 0.836,
+    "wrong words that are marked": 0.687
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.6636,
+   "Council debate, North Macedonia": 0.8764,
+   "Essay on emigration": 0.5808,
+   "Testimony, Wikimedia Commons": 0.8817
+  }
+ },
+ "whisper-small-ct2": {
+  "all": {
+   "wer": 0.9363,
+   "range": [
+    0.9216,
+    0.9504
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.9202,
+   "cer": 0.5664,
+   "start off by, middle": 0.58,
+   "starts within 0.3 s": 0.377,
+   "starts within 0.5 s": 0.47,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.9243,
+   "range": [
+    0.9082,
+    0.9417
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.9053,
+   "cer": 0.5258,
+   "start off by, middle": 0.57,
+   "starts within 0.3 s": 0.382,
+   "starts within 0.5 s": 0.476,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.794,
+    "marked and wrong": 0.91,
+    "wrong words that are marked": 0.812
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.7993,
+   "Council debate, North Macedonia": 0.9458,
+   "Essay on emigration": 0.8047,
+   "Testimony, Wikimedia Commons": 0.9306
+  }
+ },
+ "whisper-turbo-ct2": {
+  "all": {
+   "wer": 0.7748,
+   "range": [
+    0.7356,
+    0.8171
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.7663,
+   "cer": 0.5013,
+   "start off by, middle": 0.41,
+   "starts within 0.3 s": 0.397,
+   "starts within 0.5 s": 0.582,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.7294,
+   "range": [
+    0.6862,
+    0.7721
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.72,
+   "cer": 0.4347,
+   "start off by, middle": 0.41,
+   "starts within 0.3 s": 0.399,
+   "starts within 0.5 s": 0.585,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.221,
+    "marked and wrong": 0.803,
+    "wrong words that are marked": 0.29
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.4154,
+   "Council debate, North Macedonia": 0.7924,
+   "Essay on emigration": 0.2795,
    "Testimony, Wikimedia Commons": 0.7509
   }
  }

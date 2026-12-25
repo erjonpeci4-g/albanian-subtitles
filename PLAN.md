@@ -57,6 +57,10 @@ Next
 
 **App tried in the browser (23 December, small stand-in model on the processor).** Example video, checking marked words, editing, splitting, joining, moving times, deleting, undo and both downloads work, in Albanian and English, at 1600 and 375 pixels wide. Fixed: the phone header squashed the title, and opening a video by its own link said there were no words to check. The two examples come from Wikimedia Commons (T7, CC BY 3.0; Vyolltsa, CC BY 4.0), made smaller, credits in `app/examples/credits.json`. Neither is in the training speech.
 
+**One example kept.** The second (Vyolltsa) read less well and was taken out, so `credits.json` lists one.
+
+**Zip started from an empty folder (25 December, processor only).** Packages and small files were really downloaded and the trained model was put together there, byte for byte the same as mine. The 3.1 GB Whisper file was copied from this laptop, so that one download was not tried.
+
 **The model to beat is Flutra (23 December).** `Flutra/whisper-large-v3-turbo-sq-v2` on the development sets, words wrong: videos 28.9% (25.9% and 32.0% on the two), parliament 31.9% in both countries, Gheg 56.0%, Common Voice 3.8%.
 - The Common Voice number does not count: its card names Common Voice 19 as training data and sets no test speakers aside, so it has most likely seen these clips. In every table that number is marked. FUTO small learned from Flutra, so its Common Voice number may be helped a little too.
 - Flutra states no licence. It is used for comparison only: nothing is trained from it, on its output, or shipped with it.
@@ -114,7 +118,15 @@ Which videos count: plain Whisper hears Albanian in 90 to 100% of the speech of 
 
 **Ten videos, words wrong:** see `evals/results/test-video-report.json` for ranges, letters and times.
 
-(table follows when the last models are done)
+| Model | Four videos in Albanian, 99 min | Letters wrong | All ten, 121 min |
+|---|---|---|---|
+| **Titra** | 57.6% (53% to 62%) | 38.4% | 63.9% (60% to 69%) |
+| Flutra (Whisper turbo) | 65.0% (60% to 70%) | 41.4% | 71.6% (67% to 76%) |
+| FUTO small | 72.4% (68% to 77%) | 43.4% | 79.2% (74% to 84%) |
+| Whisper large-v3 | 72.4% (68% to 77%) | 43.3% | 76.4% (73% to 80%) |
+| Whisper turbo | 72.9% (69% to 77%) | 43.5% | 77.5% (74% to 82%) |
+| Whisper medium | 84.4% (81% to 88%) | 48.0% | 86.7% (84% to 90%) |
+| Whisper small | 92.4% (91% to 94%) | 52.6% | 93.6% (92% to 95%) |
 
 - On the same minutes, Titra has 7.4 points fewer words wrong than Flutra (range 6.0 to 8.7).
 - The aim (clearly below the best existing model on videos, parliament and Gheg) is met. A low number on real videos in general is not shown: only the two short videos with word-for-word subtitles are near it.
@@ -123,7 +135,15 @@ Which videos count: plain Whisper hears Albanian in 90 to 100% of the speech of 
 
 **Clips, words wrong:**
 
-(clip table follows)
+| Model | Parliament of Albania | Parliament of Kosovo | Gheg speaker | Common Voice |
+|---|---|---|---|---|
+| **Titra** | 19.2% | 11.9% | 47.0% | 18.3% |
+| Flutra (Whisper turbo) | 32.5% | 23.3% | 63.8% | 2.9%\* |
+| FUTO small | 43.1% | 35.9% | 70.5% | 31.4%\* |
+| Whisper large-v3 | 48.7% | 42.1% | 71.8% | 50.8% |
+| Whisper turbo | 49.8% | 41.3% | 76.6% | 60.1% |
+| Whisper medium | 95.2% | 82.8% | 91.7% | 76.1% |
+| Whisper small | 93.7% | 89.2% | 98.2% | 94.6% |
 
 \* Flutra most likely trained on these clips; FUTO small learned from Flutra.
 

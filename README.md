@@ -43,7 +43,7 @@ Titra is OpenAI's Whisper large-v3 with 60.8 hours of extra Albanian training, d
 
 ## Run it
 
-You need the zip (the training is too large for this repository), Python 3.11 or newer, and 7 GB free. An NVIDIA card with 6 GB makes it fast. Only tried on Windows.
+You need the zip (the training is too large for this repository), Python 3.11 or newer, and 9 GB free (5 GB stay in use). An NVIDIA card with 6 GB makes it fast. Only tried on Windows.
 
 ```
 python start.py
