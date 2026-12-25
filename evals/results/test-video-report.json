@@ -1,0 +1,217 @@
+{
+ "flutra-turbo-sq-ct2": {
+  "all": {
+   "wer": 0.716,
+   "range": [
+    0.6691,
+    0.7644
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.7108,
+   "cer": 0.4761,
+   "start off by, middle": 0.37,
+   "starts within 0.3 s": 0.422,
+   "starts within 0.5 s": 0.602,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.6501,
+   "range": [
+    0.6011,
+    0.6957
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.6444,
+   "cer": 0.4143,
+   "start off by, middle": 0.35,
+   "starts within 0.3 s": 0.429,
+   "starts within 0.5 s": 0.613,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.107,
+    "marked and wrong": 0.786,
+    "wrong words that are marked": 0.157
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.3113,
+   "Council debate, North Macedonia": 0.7185,
+   "Essay on emigration": 0.0926,
+   "Testimony, Wikimedia Commons": 0.6976
+  }
+ },
+ "titra-sq-float16": {
+  "all": {
+   "wer": 0.6417,
+   "range": [
+    0.5971,
+    0.689
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.6373,
+   "cer": 0.4411,
+   "start off by, middle": 0.37,
+   "starts within 0.3 s": 0.412,
+   "starts within 0.5 s": 0.585,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.5791,
+   "range": [
+    0.5307,
+    0.6259
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.5741,
+   "cer": 0.3861,
+   "start off by, middle": 0.37,
+   "starts within 0.3 s": 0.412,
+   "starts within 0.5 s": 0.586,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.132,
+    "marked and wrong": 0.712,
+    "wrong words that are marked": 0.201
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.2175,
+   "Council debate, North Macedonia": 0.6488,
+   "Essay on emigration": 0.069,
+   "Testimony, Wikimedia Commons": 0.6165
+  }
+ },
+ "titra-sq-nosnap": {
+  "all": {
+   "wer": 0.6388,
+   "range": [
+    0.595,
+    0.6862
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.6345,
+   "cer": 0.4394,
+   "start off by, middle": 0.56,
+   "starts within 0.3 s": 0.308,
+   "starts within 0.5 s": 0.447,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.5765,
+   "range": [
+    0.5282,
+    0.6232
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.5716,
+   "cer": 0.3838,
+   "start off by, middle": 0.57,
+   "starts within 0.3 s": 0.311,
+   "starts within 0.5 s": 0.442,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.134,
+    "marked and wrong": 0.694,
+    "wrong words that are marked": 0.2
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.2193,
+   "Council debate, North Macedonia": 0.6458,
+   "Essay on emigration": 0.0657,
+   "Testimony, Wikimedia Commons": 0.6134
+  }
+ },
+ "titra-sq": {
+  "all": {
+   "wer": 0.6388,
+   "range": [
+    0.595,
+    0.6862
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.6345,
+   "cer": 0.4394,
+   "start off by, middle": 0.38,
+   "starts within 0.3 s": 0.409,
+   "starts within 0.5 s": 0.583,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.5765,
+   "range": [
+    0.5282,
+    0.6232
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.5716,
+   "cer": 0.3838,
+   "start off by, middle": 0.38,
+   "starts within 0.3 s": 0.411,
+   "starts within 0.5 s": 0.584,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.134,
+    "marked and wrong": 0.694,
+    "wrong words that are marked": 0.2
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.2193,
+   "Council debate, North Macedonia": 0.6458,
+   "Essay on emigration": 0.0657,
+   "Testimony, Wikimedia Commons": 0.6134
+  }
+ },
+ "whisper-large-v3-ct2": {
+  "all": {
+   "wer": 0.7642,
+   "range": [
+    0.7257,
+    0.8036
+   ],
+   "words": 15047,
+   "wer without ë ç": 0.7562,
+   "cer": 0.487,
+   "start off by, middle": 0.37,
+   "starts within 0.3 s": 0.419,
+   "starts within 0.5 s": 0.587,
+   "videos": 10,
+   "minutes": 121.0
+  },
+  "spoken Albanian": {
+   "wer": 0.7239,
+   "range": [
+    0.6818,
+    0.7655
+   ],
+   "words": 12345,
+   "wer without ë ç": 0.7149,
+   "cer": 0.433,
+   "start off by, middle": 0.37,
+   "starts within 0.3 s": 0.424,
+   "starts within 0.5 s": 0.595,
+   "videos": 4,
+   "minutes": 99.2,
+   "unsure under 0.7": {
+    "marked": 0.207,
+    "marked and wrong": 0.803,
+    "wrong words that are marked": 0.273
+   }
+  },
+  "each": {
+   "Speech in parliament on road contracts": 0.4015,
+   "Council debate, North Macedonia": 0.786,
+   "Essay on emigration": 0.2879,
+   "Testimony, Wikimedia Commons": 0.7509
+  }
+ }
+}

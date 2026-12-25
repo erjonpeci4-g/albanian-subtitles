@@ -4,11 +4,11 @@
 **Goal:** drop in a video and get correct, well-timed Albanian subtitles that can be corrected before export. Everything runs on one laptop.
 
 ## Steps
-1. [ ] Find out how much free Albanian speech there is (`DATA.md`)
-2. [ ] Data pipeline: cleaning, alignment, agreement filter, separate speakers and sources, near-copies removed
-3. [ ] Baselines on development and test sets
-4. [ ] LoRA training of Whisper large-v3 on 6 GB, with resume
-5. [ ] Quantization, speed, word times, line breaks, uncertain words
+1. [x] Find out how much free Albanian speech there is (`DATA.md`)
+2. [x] Data pipeline: cleaning, alignment, agreement filter, separate speakers and sources, near-copies removed
+3. [x] Baselines on development and test sets
+4. [x] LoRA training of Whisper large-v3 on 6 GB, with resume
+5. [x] Quantization, speed, word times, line breaks, uncertain words
 6. [ ] App, zip, README, SKILLS, handoff
 
 ## Decisions
@@ -107,3 +107,28 @@ A second training round on YouTube speech is left out: the aim (clearly below Fl
 - It was found after seeing our score, so both numbers are reported: all 10 videos as planned, and the videos that pass. The hard Albanian ones stay in: the council debate (its subtitles are an edited version of what was said) and the testimony (spoken Gheg, subtitles in standard Albanian).
 
 **2. The test was interrupted.** At 23:17 another session stopped every Python program on the laptop by accident. The Common Voice step of our model was lost and is run again; that is the same scoring, not a second try. Our script then shared the card with the next test for about 5 minutes, until I stopped it. Speeds measured after 23:17 in that run do not count. Our model's video, parliament and Gheg results were finished before that and are complete.
+
+## Results of the final test (25 December)
+
+Which videos count: plain Whisper hears Albanian in 90 to 100% of the speech of four videos and in 0 or 1% of the other six, so the rule left no doubtful case. Both practice videos are Albanian (99 and 100%).
+
+**Ten videos, words wrong:** see `evals/results/test-video-report.json` for ranges, letters and times.
+
+(table follows when the last models are done)
+
+- On the same minutes, Titra has 7.4 points fewer words wrong than Flutra (range 6.0 to 8.7).
+- The aim (clearly below the best existing model on videos, parliament and Gheg) is met. A low number on real videos in general is not shown: only the two short videos with word-for-word subtitles are near it.
+- The debate's subtitles also type ë where ç belongs ("kyëur" for "kyçur"). Repairing that would lower that video by 0.4 points for us and 0.3 for Flutra. Left as it is.
+- The ranges come from drawing whole minutes (videos), sittings (parliament: only 4 and 6 sittings) or speakers (Common Voice) again and again. One Gheg speaker gives no range.
+
+**Clips, words wrong:**
+
+(clip table follows)
+
+\* Flutra most likely trained on these clips; FUTO small learned from Flutra.
+
+**Where Titra's mistakes are:** names 27% wrong (Albania), 16% (Kosovo), 24% (Common Voice), 51% (Gheg), against 15, 10, 16 and 42% of all words. Numbers 27% (Albania) and 1% (Kosovo). Only ë, ç or an apostrophe wrong: 0.2 to 1.3% of words.
+
+**8-bit against 16-bit:** videos 57.6 and 57.9%, Albania 19.2 and 19.6%, Kosovo 11.9 and 11.8%, Gheg 47.0 and 46.3%. No clear difference.
+
+**Speed:** the same settings took 724 s and 447 s for the same 121 minutes on two occasions, plugged in and alone in the queue; what else the laptop was doing was not recorded. So the honest figure is 10 to 17 times real time.

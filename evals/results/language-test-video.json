@@ -1,0 +1,77 @@
+{
+ "yodas-0002-0": {
+  "title": "Speech in parliament on road contracts",
+  "minutes": 8.5,
+  "heard": {
+   "sq": 0.989,
+   "it": 0.011
+  }
+ },
+ "yodas-0001-8": {
+  "title": "Council debate, North Macedonia",
+  "minutes": 71.6,
+  "heard": {
+   "sq": 1.0
+  }
+ },
+ "yodas-0001-12": {
+  "title": "Student discussion, North Macedonia",
+  "minutes": 18.5,
+  "heard": {
+   "mk": 0.897,
+   "bg": 0.093,
+   "sq": 0.01
+  }
+ },
+ "yodas-0001-1": {
+  "title": "Essay on emigration",
+  "minutes": 4.1,
+  "heard": {
+   "sq": 0.899,
+   "ro": 0.101
+  }
+ },
+ "yodas-0001-9": {
+  "title": "Health advice",
+  "minutes": 1.0,
+  "heard": {
+   "mk": 1.0
+  }
+ },
+ "yodas-0001-4": {
+  "title": "Municipal service",
+  "minutes": 0.6,
+  "heard": {
+   "mk": 1.0
+  }
+ },
+ "yodas-0001-5": {
+  "title": "Property tax",
+  "minutes": 0.6,
+  "heard": {
+   "mk": 0.877,
+   "sr": 0.123
+  }
+ },
+ "yodas-0001-14": {
+  "title": "Rabies clinic",
+  "minutes": 0.8,
+  "heard": {
+   "mk": 1.0
+  }
+ },
+ "yodas-0001-13": {
+  "title": "Land ownership",
+  "minutes": 0.4,
+  "heard": {
+   "bg": 1.0
+  }
+ },
+ "commons-0": {
+  "title": "Testimony, Wikimedia Commons",
+  "minutes": 15.1,
+  "heard": {
+   "sq": 1.0
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "yodas-0001-10": {
+  "title": "Culture evening",
+  "minutes": 13.3,
+  "heard": {
+   "sq": 1.0
+  }
+ },
+ "yodas-0001-7": {
+  "title": "Political commentary",
+  "minutes": 10.8,
+  "heard": {
+   "sq": 0.986,
+   "ro": 0.014
+  }
+ }
+}
