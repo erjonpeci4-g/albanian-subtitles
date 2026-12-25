@@ -9,7 +9,7 @@
 3. [x] Baselines on development and test sets
 4. [x] LoRA training of Whisper large-v3 on 6 GB, with resume
 5. [x] Quantization, speed, word times, line breaks, uncertain words
-6. [ ] App, zip, README, SKILLS, handoff
+6. [x] App, zip, README, SKILLS, handoff
 
 ## Decisions
 - 22 Dec: the parliament speech (WorldSpeech) is licensed CC BY-NC 4.0, so the trained model is **for non-commercial use only**. Said in the README, the handoff and the app's About.
@@ -60,6 +60,8 @@ Next
 **One example kept.** The second (Vyolltsa) read less well and was taken out, so `credits.json` lists one.
 
 **Zip started from an empty folder (25 December, processor only).** Packages and small files were really downloaded and the trained model was put together there, byte for byte the same as mine. The 3.1 GB Whisper file was copied from this laptop, so that one download was not tried.
+
+**App tried with the real model on the card (25 December).** The 2.4-minute example was ready in about 10 seconds, 17 words marked. Checking a word, correcting a name, the corrected SRT, both languages, 1600 and 375 pixels wide: all work. One wrong name (KECI instead of KEDS) was not marked, and is kept in the handoff as a miss.
 
 **The model to beat is Flutra (23 December).** `Flutra/whisper-large-v3-turbo-sq-v2` on the development sets, words wrong: videos 28.9% (25.9% and 32.0% on the two), parliament 31.9% in both countries, Gheg 56.0%, Common Voice 3.8%.
 - The Common Voice number does not count: its card names Common Voice 19 as training data and sets no test speakers aside, so it has most likely seen these clips. In every table that number is marked. FUTO small learned from Flutra, so its Common Voice number may be helped a little too.

@@ -33,10 +33,10 @@ Titra is OpenAI's Whisper large-v3 with 60.8 hours of extra Albanian training, d
 **A mistake in my test.** I had chosen ten videos. Six turned out to be spoken in Macedonian with translated Albanian subtitles. I noticed after seeing Titra's score. Plain Whisper then decided the language of each video, by one rule for all models. Over all ten as first planned: Whisper 76.4%, Flutra 71.6%, Titra 63.9%.
 
 **Also measured**
-- **Speed:** 10 to 17 times faster than the video plays, on an RTX 4050 laptop card. On the processor alone, slower than the video plays.
+- **Speed:** 10 to 17 times faster than the video plays, on an RTX 4050 laptop card. On the processor alone, the 2.4-minute example took 1.5 to 4 minutes.
 - **Smaller weights (8-bit):** no loss. 57.6% wrong against 57.9% at 16-bit.
 - **Times:** in the two videos with exact subtitles, 88% of lines start within 0.3 seconds of the hand-made ones.
-- **Unsure words:** about 1 word in 10 is marked on practice videos. Half of those are wrong, and they are only a third of all mistakes, so read the rest too.
+- **Unsure words:** about 1 word in 10 is marked on practice videos. Half of those are wrong, and they are only a third of all mistakes. In the test videos the marks found a fifth of them. So read the rest too.
 - **Names** go wrong most often: 27% in the parliament of Albania. Leaving out ë or ç is rare, 0.2 to 1.3% of words.
 
 **Still hard:** noise, several people at once, strong dialect. Not tested: real video makers using it.
